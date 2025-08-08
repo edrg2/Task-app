@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import Layout from "./components/Layout";
+import Layout from "./components/layout/Layout";
 import HomePage from "./pages/HomePage";
 import ProjectPage from "./pages/ProjectPage";
 import CalendarPage from "./pages/CalendarPage";
