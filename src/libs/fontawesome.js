@@ -4,6 +4,7 @@ import {
   faHome,
   faFolderOpen,
   faCalendar,
+  faPlus,
 } from "@fortawesome/free-solid-svg-icons";
 
-library.add(faUser, faHome, faFolderOpen, faCalendar);
+library.add(faUser, faHome, faFolderOpen, faCalendar, faPlus);

@@ -1,3 +1,61 @@
+import { NavLink, Link } from "react-router-dom";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "./../../libs/fontawesome";
+import clsx from "clsx";
+
+const navItems = [
+  { path: "/project", icon: "folder-open", label: "專案" },
+  { path: "/", icon: "home", label: "首頁" },
+  null,
+  { path: "/calendar", icon: "calendar", label: "行事曆" },
+  { path: "/account", icon: "user", label: "帳戶" },
+];
+
 export default function BottomNav() {
-  return;
+  const getNavLinkClass = ({ isActive }) =>
+    clsx(
+      "flex flex-col items-center justify-center gap-1 transition-colors duration-200 border-radius-lg",
+      isActive ? "text-blue-500" : "text-gray-500 hover:text-blue-600"
+    );
+
+  return (
+    <div className="fixed bottom-0 left-0 right-0 z-50 h-16">
+      {/*  新增任務 按鈕 */}
+      <Link
+        to="/add-task"
+        className={clsx(
+          // 定位 class
+          "absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/3",
+          // 按鈕樣式 class
+          "flex h-16 w-16 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg",
+          // 動畫效果 class
+          "transition-transform duration-300 ease-in-out hover:scale-110 hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300"
+        )}
+      >
+        <FontAwesomeIcon icon="plus" size="2x" fixedWidth />
+      </Link>
+
+      <nav className="relative h-full bg-white/60 backdrop-blur-xs">
+        <div className="grid grid-cols-5 h-full px-12 gap-4">
+          {navItems.map((item, index) => {
+            if (!item) {
+              return <div key={index} className="flex-1"></div>;
+            }
+
+            return (
+              <NavLink
+                key={item.path}
+                to={item.path}
+                end={item.path === "/"}
+                className={getNavLinkClass}
+              >
+                <FontAwesomeIcon icon={item.icon} size="2x" fixedWidth />
+                <span className="text-xs">{item.label}</span>
+              </NavLink>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
 }
