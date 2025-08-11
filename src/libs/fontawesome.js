@@ -1,10 +1,26 @@
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
+  faPlus,
+  faBell,
+  faGear,
   faUser,
   faHome,
   faFolderOpen,
+  faSun,
+  faCloudSun,
   faCalendar,
-  faPlus,
+  faCalendarWeek,
 } from "@fortawesome/free-solid-svg-icons";
 
-library.add(faUser, faHome, faFolderOpen, faCalendar, faPlus);
+library.add(
+  faPlus,
+  faBell,
+  faGear,
+  faUser,
+  faHome,
+  faSun,
+  faFolderOpen,
+  faCloudSun,
+  faCalendar,
+  faCalendarWeek
+);

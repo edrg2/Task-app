@@ -35,6 +35,7 @@ export default function BottomNav() {
         <FontAwesomeIcon icon="plus" size="2x" fixedWidth />
       </Link>
 
+      {/* 底部導航欄 */}
       <nav className="relative h-full bg-white/60 backdrop-blur-xs">
         <div className="grid grid-cols-5 h-full px-4">
           {navItems.map((item, index) => {
