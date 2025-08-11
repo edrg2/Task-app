@@ -14,7 +14,7 @@ const navItems = [
 export default function BottomNav() {
   const getNavLinkClass = ({ isActive }) =>
     clsx(
-      "flex flex-col items-center justify-center gap-1 transition-colors duration-200 border-radius-lg",
+      "flex flex-col items-center justify-center gap-1 transition-colors duration-200 border-radius-xl",
       isActive ? "text-blue-500" : "text-gray-500 hover:text-blue-600"
     );
 
@@ -36,7 +36,7 @@ export default function BottomNav() {
       </Link>
 
       <nav className="relative h-full bg-white/60 backdrop-blur-xs">
-        <div className="grid grid-cols-5 h-full px-12 gap-4">
+        <div className="grid grid-cols-5 h-full px-4">
           {navItems.map((item, index) => {
             if (!item) {
               return <div key={index} className="flex-1"></div>;
