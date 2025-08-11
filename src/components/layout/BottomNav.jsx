@@ -5,7 +5,7 @@ import clsx from "clsx";
 
 const navItems = [
   { path: "/project", icon: "folder-open", label: "專案" },
-  { path: "/", icon: "home", label: "首頁" },
+  { path: "/today", icon: "home", label: "首頁" },
   null,
   { path: "/calendar", icon: "calendar", label: "行事曆" },
   { path: "/account", icon: "user", label: "帳戶" },

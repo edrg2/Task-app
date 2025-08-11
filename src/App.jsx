@@ -4,31 +4,22 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import Layout from "./components/layout/Layout";
-import HomePage from "./pages/HomePage";
+import TodayPage from "./pages/TodayPage";
+import UpcomingPage from "./pages/UpcomingPage";
+import ThisWeekPage from "./pages/ThisWeekPage";
 import ProjectPage from "./pages/ProjectPage";
 import CalendarPage from "./pages/CalendarPage";
 import AccountPage from "./pages/AccountPage";
-
-// home-views
-import TodayView from "./pages/home-views/TodayView";
-import UpcomingView from "./pages/home-views/UpcomingView";
-import ThisWeekView from "./pages/home-views/ThisWeekView";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Layout />,
     children: [
-      {
-        path: "/",
-        element: <HomePage />,
-        children: [
-          { index: true, element: <Navigate to="today" replace /> },
-          { path: "today", element: <TodayView /> },
-          { path: "upcoming", element: <UpcomingView /> },
-          { path: "this-week", element: <ThisWeekView /> },
-        ],
-      },
+      { index: true, element: <Navigate to="/today" replace /> },
+      { path: "today", element: <TodayPage /> },
+      { path: "upcoming", element: <UpcomingPage /> },
+      { path: "this-week", element: <ThisWeekPage /> },
       { path: "project", element: <ProjectPage /> },
       { path: "calendar", element: <CalendarPage /> },
       { path: "account", element: <AccountPage /> },

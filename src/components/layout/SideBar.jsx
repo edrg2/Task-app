@@ -4,9 +4,9 @@ import clsx from "clsx";
 import "./../../libs/fontawesome";
 
 const navItems = [
-  { path: "today", icon: "sun", label: "今日" },
-  { path: "upcoming", icon: "cloud-sun", label: "將來" },
-  { path: "this-week", icon: "calendar-week", label: "本週" },
+  { path: "/today", icon: "sun", label: "今日" },
+  { path: "/upcoming", icon: "cloud-sun", label: "將來" },
+  { path: "/this-week", icon: "calendar-week", label: "本週" },
 ];
 
 export default function SideBar() {
@@ -35,7 +35,7 @@ export default function SideBar() {
         </button>
       </div>
 
-      {/* Navigation Links */}
+      {/* 導覽列 */}
       <nav className="flex flex-col gap-1 border-b border-gray-200">
         {navItems.map((item) => (
           <NavLink key={item.path} to={item.path} className={getNavLinkClass}>
@@ -45,7 +45,7 @@ export default function SideBar() {
         ))}
       </nav>
 
-      {/* Footer */}
+      {/* Footer: 設定 */}
       <nav className="fixed bottom-0 w-64 gap-1 shadow-inner border-t border-gray-200">
         <NavLink to="/settings" className={getNavLinkClass}>
           <FontAwesomeIcon icon="gear" size="xl" fixedWidth />
