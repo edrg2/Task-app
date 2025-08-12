@@ -1,6 +1,9 @@
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faPlus,
+  faChevronUp,
+  faChevronDown,
+  faCircle,
   faBell,
   faGear,
   faUser,
@@ -15,6 +18,9 @@ import {
 
 library.add(
   faPlus,
+  faChevronUp,
+  faChevronDown,
+  faCircle,
   faBell,
   faGear,
   faUser,
