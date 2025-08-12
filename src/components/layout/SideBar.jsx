@@ -3,7 +3,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import clsx from "clsx";
 import "./../../libs/fontawesome";
 
-const navItems = [
+const NavItems = [
   { path: "/today", icon: "sun", label: "今日" },
   { path: "/upcoming", icon: "cloud-sun", label: "將來" },
   { path: "/this-week", icon: "calendar-week", label: "本週" },
@@ -36,17 +36,39 @@ export default function SideBar() {
       </div>
 
       {/* 導覽列 */}
-      <nav className="flex flex-col gap-1 border-b border-gray-200">
-        {navItems.map((item) => (
-          <NavLink key={item.path} to={item.path} className={getNavLinkClass}>
-            <FontAwesomeIcon icon={item.icon} size="xl" fixedWidth />
-            <span>{item.label}</span>
+      <nav className="flex flex-col">
+        <div className="flex flex-col gap-1 border-b border-gray-200">
+          {NavItems.map((item) => (
+            <NavLink key={item.path} to={item.path} className={getNavLinkClass}>
+              <FontAwesomeIcon icon={item.icon} size="xl" fixedWidth />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </div>
+        <div className="flex flex-col gap-1 border-b border-gray-200">
+          <h3>個人</h3>
+          <NavLink to="/project" className={getNavLinkClass}>
+            <FontAwesomeIcon icon="folder-open" size="xl" fixedWidth />
+            <span>我的學習歷程</span>
           </NavLink>
-        ))}
+          {/* 新增更多個人類別項目 */}
+          <h3>協作</h3>
+          <NavLink to="/team-project" className={getNavLinkClass}>
+            <FontAwesomeIcon icon="users" size="xl" fixedWidth />
+            <span>公司專案</span>
+          </NavLink>
+          {/* 新增更多協作類別項目 */}
+        </div>
       </nav>
 
-      {/* Footer: 設定 */}
-      <nav className="fixed bottom-0 w-64 gap-1 shadow-inner border-t border-gray-200">
+      {/* Footer: 行事曆 & 設定 */}
+      <nav className="flex flex-col mt-auto w-64 gap-1 shadow-inner border-t border-gray-200">
+        {/* 行事曆 */}
+        <NavLink to="/calendar" className={getNavLinkClass}>
+          <FontAwesomeIcon icon="calendar" size="xl" fixedWidth />
+          <span>行事曆</span>
+        </NavLink>
+        {/* 設定 */}
         <NavLink to="/settings" className={getNavLinkClass}>
           <FontAwesomeIcon icon="gear" size="xl" fixedWidth />
           <span>設定</span>
