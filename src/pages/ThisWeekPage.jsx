@@ -1,3 +1,3 @@
-export default function ThisWeekView() {
+export default function ThisWeekPage() {
   return;
 }

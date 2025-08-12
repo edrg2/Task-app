@@ -1,3 +1,3 @@
-export default function TodayView() {
+export default function TodayPage() {
   return;
 }

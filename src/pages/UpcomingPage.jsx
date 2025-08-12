@@ -1,3 +1,3 @@
-export default function UpcomingView() {
+export default function UpcomingPage() {
   return;
 }

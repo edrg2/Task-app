@@ -7,7 +7,8 @@ import Layout from "./components/layout/Layout";
 import TodayPage from "./pages/TodayPage";
 import UpcomingPage from "./pages/UpcomingPage";
 import ThisWeekPage from "./pages/ThisWeekPage";
-import ProjectPage from "./pages/ProjectPage";
+import PersonalPage from "./pages/PersonalPage";
+import TeamPage from "./pages/TeamPage";
 import CalendarPage from "./pages/CalendarPage";
 import AccountPage from "./pages/AccountPage";
 
@@ -20,7 +21,8 @@ const router = createBrowserRouter([
       { path: "today", element: <TodayPage /> },
       { path: "upcoming", element: <UpcomingPage /> },
       { path: "this-week", element: <ThisWeekPage /> },
-      { path: "project", element: <ProjectPage /> },
+      { path: "personal", element: <PersonalPage /> },
+      { path: "team", element: <TeamPage /> },
       { path: "calendar", element: <CalendarPage /> },
       { path: "account", element: <AccountPage /> },
     ],
