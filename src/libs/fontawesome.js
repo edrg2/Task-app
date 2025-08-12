@@ -1,6 +1,7 @@
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
   faPlus,
+  faCheck,
   faChevronUp,
   faChevronDown,
   faCircle,
@@ -18,6 +19,7 @@ import {
 
 library.add(
   faPlus,
+  faCheck,
   faChevronUp,
   faChevronDown,
   faCircle,
@@ -26,8 +28,8 @@ library.add(
   faUser,
   faUsers,
   faHome,
-  faSun,
   faFolderOpen,
+  faSun,
   faCloudSun,
   faCalendar,
   faCalendarWeek

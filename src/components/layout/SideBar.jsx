@@ -6,18 +6,20 @@ import "./../../libs/fontawesome";
 // ui components
 import NavLinkField from "../ui/NavLinkField";
 import NavFolder from "../ui/NavFolder";
+import RoundBtn from "../ui/RoundBtn";
 
+// { path(key,不加/), icon, iconSize = "xl", label }
 const NavItems = [
-  { path: "/today", icon: "sun", label: "今日" },
-  { path: "/upcoming", icon: "cloud-sun", label: "將來" },
-  { path: "/this-week", icon: "calendar-week", label: "本週" },
+  { path: "today", icon: "sun", label: "今日" },
+  { path: "upcoming", icon: "cloud-sun", label: "將來" },
+  { path: "this-week", icon: "calendar-week", label: "本週" },
 ];
 
 const PersonalItems = [
-  { path: "/personal", icon: "circle", label: "我的學習歷程" },
+  { path: "personal", icon: "circle", label: "我的學習歷程" },
 ];
 
-const TeamItems = [{ path: "/team", icon: "circle", label: "公司專案" }];
+const TeamItems = [{ path: "team", icon: "circle", label: "公司專案" }];
 
 export default function SideBar() {
   const [isFolderOpen, setIsFolderOpen] = useState({
@@ -45,10 +47,12 @@ export default function SideBar() {
           <span className="text-xs font-semibold">使用者</span>
         </Link>
         {/* 通知 */}
-        <button className="relative p-2 rounded-full text-gray-500 cursor-pointer transition-colors duration-200 hover:text-gray-800 hover:bg-gray-200">
-          <FontAwesomeIcon icon="bell" size="lg" fixedWidth />
-          <span className="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>
-        </button>
+        <RoundBtn
+          icon="bell"
+          onClick={() => console.log("通知按鈕被點擊")}
+          showbadge={true}
+          size="md"
+        />
       </div>
 
       {/* 導覽列 */}
@@ -56,6 +60,7 @@ export default function SideBar() {
         <div className="flex flex-col gap-1 border-b border-gray-200">
           {NavItems.map((item) => (
             <NavLinkField
+              key={item.path}
               path={item.path}
               icon={item.icon}
               label={item.label}
@@ -81,10 +86,14 @@ export default function SideBar() {
       </nav>
 
       {/* Footer: 行事曆 & 設定 */}
-      <nav className="flex flex-col mt-auto w-64 gap-1 shadow-inner border-t border-gray-200">
+      <nav className="flex flex-col mt-auto w-64 gap-1 border-t border-gray-200">
+        {/* 已完成 */}
+        <NavLinkField path="done" icon="check" label="已完成" />
         {/* 行事曆 */}
-        <NavLinkField path="/calendar" icon="calendar" label="行事曆" />
-        <NavLinkField path="/settings" icon="gear" label="設定" />
+        <NavLinkField path="calendar" icon="calendar" label="行事曆" />
+        <div className="border-t border-gray-200 shadow-inner">
+          <NavLinkField path="settings" icon="gear" label="設定" />
+        </div>
       </nav>
     </aside>
   );
