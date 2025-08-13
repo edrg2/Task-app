@@ -11,10 +11,9 @@ import RoundBtn from "../ui/RoundBtn";
 
 // { path(key,不加/), icon, iconSize = "xl", label }
 const NavItems = [
-  { key: "today", path: "/view/today", icon: "sun", label: "今日" },
-  { key: "upcoming", path: "/view/upcoming", icon: "cloud-sun", label: "將來" },
+  { path: "/view/today", icon: "sun", label: "今日" },
+  { path: "/view/upcoming", icon: "cloud-sun", label: "將來" },
   {
-    key: "this-week",
     path: "/view/this-week",
     icon: "calendar-week",
     label: "本週",
@@ -23,7 +22,6 @@ const NavItems = [
 
 const PersonalItems = [
   {
-    key: "personal",
     path: "/project/personal/a",
     icon: "circle",
     label: "我的學習歷程",
@@ -31,7 +29,7 @@ const PersonalItems = [
 ];
 
 const TeamItems = [
-  { key: "team", path: "/project/team/b", icon: "circle", label: "公司專案" },
+  { path: "/project/team/b", icon: "circle", label: "公司專案" },
 ];
 
 export default function SideBar() {
@@ -73,7 +71,7 @@ export default function SideBar() {
         <div className="flex flex-col gap-1 border-b border-gray-200">
           {NavItems.map((item) => (
             <NavLinkField
-              key={item.key}
+              key={item.path}
               path={item.path}
               icon={item.icon}
               label={item.label}
@@ -103,26 +101,14 @@ export default function SideBar() {
       {/* Footer: 行事曆 & 設定 */}
       <nav className="flex flex-col mt-auto w-64 gap-1 border-t border-gray-200">
         {/* 已完成 */}
-        <NavLinkField
-          key="done"
-          path="/view/done"
-          icon="check"
-          label="已完成"
-        />
+        <NavLinkField path="/view/done" icon="check" label="已完成" />
+
         {/* 行事曆 */}
-        <NavLinkField
-          key="calendar"
-          path="calendar"
-          icon="calendar"
-          label="行事曆"
-        />
+        <NavLinkField path="calendar" icon="calendar" label="行事曆" />
+
+        {/* 設定 */}
         <div className="border-t border-gray-200 shadow-inner">
-          <NavLinkField
-            key="settings"
-            path="/settings"
-            icon="gear"
-            label="設定"
-          />
+          <NavLinkField path="/settings" icon="gear" label="設定" />
         </div>
       </nav>
     </aside>

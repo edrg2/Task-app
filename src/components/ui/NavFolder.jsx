@@ -25,7 +25,6 @@ export default memo(function NavFolder({
       <div className="relative">
         {/* 主要導覽按鈕 */}
         <NavLink
-          key={folderKey}
           to={folderpath}
           end={true}
           className={({ isActive }) =>
@@ -74,7 +73,7 @@ export default memo(function NavFolder({
           >
             {items.map((item) => (
               <NavLinkField
-                key={item.key}
+                key={item.path}
                 path={item.path}
                 icon={item.icon}
                 iconSize="2xs"

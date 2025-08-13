@@ -5,7 +5,6 @@ import cn from "../../utils/cn";
 import "../../utils/fontawesome";
 
 export default function NavLinkField({
-  key,
   path,
   icon,
   iconSize = "xl",
@@ -20,8 +19,14 @@ export default function NavLinkField({
     );
 
   return (
-    <NavLink key={key} to={path} className={NavLinkClass}>
-      <FontAwesomeIcon icon={icon} size={iconSize} fixedWidth />
+    <NavLink to={path} className={NavLinkClass}>
+      <FontAwesomeIcon
+        icon={icon}
+        size={iconSize}
+        end={true}
+        data-testid={`icon-${icon}`}
+        fixedWidth
+      />
       <span className="text-sm">{label}</span>
     </NavLink>
   );
