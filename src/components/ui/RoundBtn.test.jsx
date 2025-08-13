@@ -72,7 +72,7 @@ describe("RoundBtn 元件測試", () => {
 
   it("應渲染正確的 aria-label，並在有通知時更新", () => {
     const { rerender } = render(
-      <RoundBtn icon="plus" ariaLabel="新增項目按鈕" />
+      <RoundBtn icon="plus" aria-label="新增項目按鈕" />
     );
 
     // 測試是否有自訂義的 aria-label
@@ -80,7 +80,7 @@ describe("RoundBtn 元件測試", () => {
     expect(button).toBeInTheDocument();
 
     rerender(
-      <RoundBtn icon="plus" ariaLabel="新增項目按鈕" showBadge={true} />
+      <RoundBtn icon="plus" aria-label="新增項目按鈕" showBadge={true} />
     );
 
     // 測試帶有 badge 時的動態 aria-label

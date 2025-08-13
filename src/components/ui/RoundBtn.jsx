@@ -24,8 +24,8 @@ export default function RoundBtn({
   icon,
   onClick,
   size,
+  "aria-label": ariaLabel = "圓形按鈕",
   className,
-  ariaLabel = "圓形按鈕",
   showBadge = false,
 }) {
   const currentSize = sizeClasses[size] || sizeClasses.md;
