@@ -2,32 +2,35 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import cn from "../../utils/cn";
 
+const sizeClasses = {
+  sm: {
+    button: "p-1.5",
+    icon: "sm",
+    badge: "w-1.5 h-1.5 top-0 right-0",
+  },
+  md: {
+    button: "p-2",
+    icon: "lg",
+    badge: "w-2 h-2 top-0 right-0",
+  },
+  lg: {
+    button: "p-2.5",
+    icon: "xl",
+    badge: "w-2.5 h-2.5 top-0.5 right-0.5",
+  },
+};
+
 export default function RoundBtn({
   icon,
   onClick,
-  size = "md",
+  size,
   className,
-  showbadge = false,
+  ariaLabel = "圓形按鈕",
+  showBadge = false,
 }) {
-  const sizeClasses = {
-    sm: {
-      button: "p-1.5",
-      icon: "sm",
-      badge: "w-1.5 h-1.5 top-0 right-0",
-    },
-    md: {
-      button: "p-2",
-      icon: "lg",
-      badge: "w-2 h-2 top-0 right-0",
-    },
-    lg: {
-      button: "p-2.5",
-      icon: "xl",
-      badge: "w-2.5 h-2.5 top-0.5 right-0.5",
-    },
-  };
-
   const currentSize = sizeClasses[size] || sizeClasses.md;
+
+  const finalAriaLabel = showBadge ? `${ariaLabel} (有新通知)` : ariaLabel;
 
   const btnClass = cn(
     "relative inline-flex items-center justify-center rounded-full text-gray-500 cursor-pointer",
@@ -37,13 +40,24 @@ export default function RoundBtn({
   );
 
   return (
-    <button type="button" onClick={onClick} className={btnClass}>
-      <span className="sr-only">按鈕{icon}</span>
-      <FontAwesomeIcon icon={icon} size={currentSize.icon} fixedWidth />
+    <button
+      type="button"
+      onClick={onClick}
+      className={btnClass}
+      aria-label={finalAriaLabel}
+    >
+      <FontAwesomeIcon
+        icon={icon}
+        size={currentSize.icon}
+        data-testId={`icon-${icon}`}
+        fixedWidth
+      />
       {/* 通知紅點 */}
-      {showbadge && (
+      {showBadge && (
         <span
           className={cn("absolute bg-red-500 rounded-full", currentSize.badge)}
+          aria-hidden="true"
+          data-testId="notification-badge"
         ></span>
       )}
     </button>
