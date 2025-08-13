@@ -4,11 +4,12 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import Layout from "./components/layout/Layout";
-import TodayPage from "./pages/TodayPage";
-import UpcomingPage from "./pages/UpcomingPage";
-import ThisWeekPage from "./pages/ThisWeekPage";
-import PersonalPage from "./pages/PersonalPage";
-import TeamPage from "./pages/TeamPage";
+import ViewLayout from "./pages/ViewLayout";
+import ProjectLayout from "./pages/ProjectLayout";
+
+import TaskViewPage from "./pages/TaskViewPage";
+import ProjectListPage from "./pages/ProjectListPage";
+import ProjectPage from "./pages/ProjectPage";
 import CalendarPage from "./pages/CalendarPage";
 import AccountPage from "./pages/AccountPage";
 
@@ -17,12 +18,26 @@ const router = createBrowserRouter([
     path: "/",
     element: <Layout />,
     children: [
-      { index: true, element: <Navigate to="/today" replace /> },
-      { path: "today", element: <TodayPage /> },
-      { path: "upcoming", element: <UpcomingPage /> },
-      { path: "this-week", element: <ThisWeekPage /> },
-      { path: "personal", element: <PersonalPage /> },
-      { path: "team", element: <TeamPage /> },
+      // 預設為 今日Today 頁面
+      { index: true, element: <Navigate to="/view/today" replace /> },
+
+      // 主頁View Pages (Today, Upcoming, This Week, Done)
+      {
+        path: "view",
+        element: <ViewLayout />,
+        children: [{ path: ":viewType", element: <TaskViewPage /> }],
+      },
+
+      // 主題頁Project Pages (Personal, Team)
+      {
+        path: "project",
+        element: <ProjectLayout />,
+        children: [
+          { index: true, element: <Navigate to="personal" replace /> },
+          { path: ":projectType", element: <ProjectListPage /> },
+          { path: ":projectType/:projectId", element: <ProjectPage /> },
+        ],
+      },
       { path: "calendar", element: <CalendarPage /> },
       { path: "account", element: <AccountPage /> },
     ],
