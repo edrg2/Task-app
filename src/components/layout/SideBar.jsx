@@ -9,7 +9,7 @@ import NavLinkField from "../ui/NavLinkField";
 import NavFolder from "../ui/NavFolder";
 import RoundBtn from "../ui/RoundBtn";
 
-// { path(key,不加/), icon, iconSize = "xl", label }
+// { path, icon, iconSize = "xl", label }
 const NavItems = [
   { path: "/view/today", icon: "sun", label: "今日" },
   { path: "/view/upcoming", icon: "cloud-sun", label: "將來" },
@@ -20,6 +20,7 @@ const NavItems = [
   },
 ];
 
+// 未來會更改成動態
 const PersonalItems = [
   {
     path: "/project/personal/a",
@@ -28,11 +29,12 @@ const PersonalItems = [
   },
 ];
 
+// 未來會更改成動態
 const TeamItems = [
   { path: "/project/team/b", icon: "circle", label: "公司專案" },
 ];
 
-export default function SideBar() {
+export default function SideBar({ onNotificationClick }) {
   const [isFolderOpen, setIsFolderOpen] = useState({
     personal: true,
     team: true,
@@ -60,9 +62,10 @@ export default function SideBar() {
         {/* 通知 */}
         <RoundBtn
           icon="bell"
-          onClick={() => console.log("通知按鈕被點擊")}
-          showbadge={true}
+          onClick={onNotificationClick}
+          showBadge={false} // 未來會更改成動態
           size="md"
+          aria-label="查看通知"
         />
       </div>
 
