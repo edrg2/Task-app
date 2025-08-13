@@ -20,7 +20,7 @@ const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
   );
 };
 
-describe("BottomNav 整合測試", () => {
+describe("BottomNav 元件測試", () => {
   it("應渲染所有 導航連結 與 新增按鈕", () => {
     renderWithRouter(<BottomNav />);
 
@@ -34,6 +34,25 @@ describe("BottomNav 整合測試", () => {
     expect(
       screen.getByRole("button", { name: "新增任務" })
     ).toBeInTheDocument();
+  });
+
+  it("應在導航欄中間渲染一個空白佔位符", () => {
+    renderWithRouter(<BottomNav />);
+
+    // 測試空白佔位符是否存在
+    const placeholder = screen.getByTestId("nav-placeholder");
+    expect(placeholder).toBeInTheDocument();
+  });
+
+  it("當在對應路徑的子路由裡，也應保持啟用狀態(end: false)", () => {
+    renderWithRouter(<BottomNav />, {
+      initialEntries: ["/project/some-detail"],
+    });
+
+    const projectLink = screen.getByRole("link", { name: "主題" });
+
+    // 測試按鈕是否亮起
+    expect(projectLink).toHaveClass("text-blue-500");
   });
 
   it("當處於對應路徑時，應有相應的 class", () => {

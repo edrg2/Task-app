@@ -1,5 +1,5 @@
 // Layout 子元件 底部導覽欄
-import { NavLink, Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "../../utils/fontawesome";
 import clsx from "clsx";
@@ -47,14 +47,20 @@ export default function BottomNav({ onAddTaskClick }) {
         <div className="grid grid-cols-5 h-full px-4">
           {navItems.map((item, index) => {
             if (!item) {
-              return <div key={index} className="flex-1"></div>;
+              return (
+                <div
+                  key={index}
+                  className="flex-1"
+                  data-testid="nav-placeholder"
+                ></div>
+              );
             }
 
             return (
               <NavLink
                 key={item.path}
                 to={item.path}
-                end={item.path === "/"}
+                end={false}
                 className={getNavLinkClass}
               >
                 <FontAwesomeIcon icon={item.icon} size="2x" fixedWidth />

@@ -53,8 +53,10 @@ describe("NavFolder 元件整合測試", () => {
     expect(screen.getByText("我的測試")).toBeInTheDocument();
     expect(screen.getByTestId("icon-folder")).toBeInTheDocument();
 
-    // 測試開關按鈕的 icon 是否為 "向下"
-    expect(screen.getByTestId("icon-chevron-down")).toBeInTheDocument();
+    // 測試開關按鈕是否 "已收合"
+    const mainLink = screen.getByRole("link", { name: "我的測試" });
+    const toggleButton = within(mainLink).getByRole("button");
+    expect(toggleButton).toHaveAttribute("aria-label", "我的測試資料夾 已收合");
 
     // 測試子項目 "不應存在" 於畫面上
     expect(screen.queryByText("Test1")).not.toBeInTheDocument();
@@ -64,8 +66,10 @@ describe("NavFolder 元件整合測試", () => {
   it("當資料夾開啟時，應顯示所有子項目", () => {
     renderWithRouter(<NavFolder {...defaultProps} isOpen={true} />);
 
-    // 測試開關按鈕的 icon 是否為 "向上"
-    expect(screen.getByTestId("icon-chevron-up")).toBeInTheDocument();
+    // 測試開關按鈕是否為 "已展開"
+    const mainLink = screen.getByRole("link", { name: "我的測試" });
+    const toggleButton = within(mainLink).getByRole("button");
+    expect(toggleButton).toHaveAttribute("aria-label", "我的測試資料夾 已展開");
 
     // 測試子項目 "應存在" 於畫面上
     expect(screen.getByText("Test1")).toBeInTheDocument();
@@ -90,7 +94,7 @@ describe("NavFolder 元件整合測試", () => {
     expect(handleToggle).toHaveBeenCalledWith("test");
   });
 
-  it("當主 Link 未被啟用時，應有預設的 class", () => {
+  it("當主連結未被啟用時，應有預設的 class", () => {
     renderWithRouter(<NavFolder {...defaultProps} isOpen={false} />, {
       initialEntries: ["/other-page"],
     });

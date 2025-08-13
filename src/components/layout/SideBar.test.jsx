@@ -39,16 +39,32 @@ describe("SideBar 整合測試", () => {
     expect(screen.getByRole("link", { name: "設定" })).toBeInTheDocument();
   });
 
-  it("預設情況下，應顯示個人和團隊資料夾的子項目", () => {
+  it("點擊其中一個資料夾時，不應影響另一個資料夾的狀態", async () => {
+    const user = userEvent.setup();
     renderWithRouter(<SideBar />);
 
+    const personalFolderButton = screen.getByRole("button", {
+      name: "個人資料夾 已展開",
+    });
+    const teamFolderButton = screen.getByRole("button", {
+      name: "團隊資料夾 已展開",
+    });
+
     // 測試 project 的兩個資料夾是否是展開狀態
+    expect(personalFolderButton).toBeInTheDocument();
+    expect(teamFolderButton).toBeInTheDocument();
+
+    // 測試點擊個人資料夾後，應只有個人資料夾收合
+    await user.click(personalFolderButton);
     expect(
-      screen.getByRole("button", { name: "個人資料夾 已展開" })
+      screen.getByRole("button", { name: "個人資料夾 已收合" })
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "團隊資料夾 已展開" })
-    ).toBeInTheDocument();
+    expect(teamFolderButton).toBeInTheDocument();
+
+    // 測試再次點擊個人資料夾後，個人資料夾復原，團隊資料夾應不變
+    await user.click(screen.getByRole("button", { name: "個人資料夾 已收合" }));
+    expect(personalFolderButton).toBeInTheDocument();
+    expect(teamFolderButton).toBeInTheDocument();
   });
 
   it("點擊資料夾開關按鈕時，應能正確顯示/隱藏子項目", async () => {
