@@ -26,6 +26,7 @@ export default memo(function NavFolder({
         <NavLink
           key={folderKey}
           to={folderpath}
+          end={true}
           className={({ isActive }) =>
             cn(
               "flex w-full items-center gap-2 px-4 py-3 rounded-md text-sm font-medium transition-colors duration-200 pr-10", // pr-10 為按鈕留出空間
