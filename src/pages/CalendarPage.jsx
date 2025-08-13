@@ -1,3 +1,7 @@
 export default function CalendarPage() {
-  return;
+  return (
+    <div>
+      <p>Calendar Page</p>
+    </div>
+  );
 }
