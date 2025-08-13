@@ -55,6 +55,7 @@ export default memo(function NavFolder({
                   onToggle(folderKey);
                 }}
                 size="sm"
+                aria-label={`${title}資料夾 ${isOpen ? "已展開" : "已收合"}`}
                 className={cn(
                   "absolute right-2 top-1/2 -translate-y-1/2",
                   isActive
