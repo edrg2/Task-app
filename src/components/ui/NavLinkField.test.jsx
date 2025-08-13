@@ -9,6 +9,8 @@ vi.mock("@fortawesome/react-fontawesome", () => ({
   },
 }));
 
+vi.mock("");
+
 const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
   return render(
     <MemoryRouter initialEntries={initialEntries}>

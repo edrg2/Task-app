@@ -13,7 +13,7 @@ import RoundBtn from "./RoundBtn";
 export default memo(function NavFolder({
   title,
   folderKey,
-  folderpath,
+  folderPath,
   icon,
   items,
   isOpen,
@@ -25,7 +25,7 @@ export default memo(function NavFolder({
       <div className="relative">
         {/* 主要導覽按鈕 */}
         <NavLink
-          to={folderpath}
+          to={folderPath}
           end={true}
           className={({ isActive }) =>
             cn(
@@ -38,7 +38,12 @@ export default memo(function NavFolder({
         >
           {({ isActive }) => (
             <>
-              <FontAwesomeIcon icon={icon} size="xl" fixedWidth />
+              <FontAwesomeIcon
+                icon={icon}
+                size="xl"
+                data-testid={`icon-${icon}`}
+                fixedWidth
+              />
               <span className="text-sm">{title}</span>
 
               {/* 動態顯示按鈕 */}
@@ -77,6 +82,7 @@ export default memo(function NavFolder({
                 path={item.path}
                 icon={item.icon}
                 iconSize="2xs"
+                data-testid={`icon-${item.icon}`}
                 label={item.label}
                 {...rest}
               />
