@@ -4,14 +4,14 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import Layout from "./components/layout/Layout";
-import ViewLayout from "./pages/ViewLayout";
-import ProjectLayout from "./pages/ProjectLayout";
+import ViewLayout from "./feature/home-view/ViewLayout";
+import ProjectLayout from "./feature/project/ProjectLayout";
 
-import TaskViewPage from "./pages/TaskViewPage";
-import ProjectListPage from "./pages/ProjectListPage";
-import ProjectPage from "./pages/ProjectPage";
-import CalendarPage from "./pages/CalendarPage";
-import AccountPage from "./pages/AccountPage";
+import TaskViewPage from "./feature/home-view/TaskViewPage";
+import ProjectListPage from "./feature/project/ProjectListPage";
+import ProjectPage from "./feature/project/ProjectPage";
+import CalendarPage from "./feature/calendar/CalendarPage";
+import AccountPage from "./feature/account/AccountPage";
 
 const router = createBrowserRouter([
   {

@@ -1,3 +1,4 @@
+// 圓形按鈕 ( size 與 className 含預設樣式，通知紅點: 預設 off )
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import cn from "../../utils/cn";
 
@@ -39,6 +40,7 @@ export default function RoundBtn({
     <button type="button" onClick={onClick} className={btnClass}>
       <span className="sr-only">按鈕{icon}</span>
       <FontAwesomeIcon icon={icon} size={currentSize.icon} fixedWidth />
+      {/* 通知紅點 */}
       {showbadge && (
         <span
           className={cn("absolute bg-red-500 rounded-full", currentSize.badge)}

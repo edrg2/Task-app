@@ -1,6 +1,7 @@
+// Layout 子元件 底部導覽欄
 import { NavLink, Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "./../../libs/fontawesome";
+import "../../utils/fontawesome";
 import clsx from "clsx";
 
 const navItems = [

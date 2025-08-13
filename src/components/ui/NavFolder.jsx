@@ -1,8 +1,9 @@
+// SideBar資料夾 (含 NavLinkField RoundBtn )
 import { memo } from "react";
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { motion, AnimatePresence } from "framer-motion";
-import "./../../libs/fontawesome";
+import "../../utils/fontawesome";
 import cn from "../../utils/cn";
 
 // ui components

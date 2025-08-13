@@ -1,7 +1,8 @@
+// SideBar按鈕 ( iconSize 與 className 含預設樣式 )
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import cn from "../../utils/cn";
-import "./../../libs/fontawesome";
+import "../../utils/fontawesome";
 
 export default function NavLinkField({
   key,
