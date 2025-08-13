@@ -25,7 +25,10 @@ const router = createBrowserRouter([
       {
         path: "view",
         element: <ViewLayout />,
-        children: [{ path: ":viewType", element: <TaskViewPage /> }],
+        children: [
+          { index: true, element: <Navigate to="today" replace /> },
+          { path: ":viewType", element: <TaskViewPage /> },
+        ],
       },
 
       // 主題頁Project Pages (Personal, Team)

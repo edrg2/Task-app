@@ -6,11 +6,11 @@ import clsx from "clsx";
 const navItems = [
   {
     key: "project",
-    path: "/project/personal",
+    path: "/project",
     icon: "folder-open",
     label: "專案",
   },
-  { key: "today", path: "/view/today", icon: "home", label: "首頁" },
+  { key: "today", path: "/view", icon: "home", label: "首頁" },
   null,
   { key: "calendar", path: "/calendar", icon: "calendar", label: "行事曆" },
   { key: "account", path: "/account", icon: "user", label: "帳戶" },
@@ -50,7 +50,7 @@ export default function BottomNav() {
 
             return (
               <NavLink
-                key={item.path}
+                key={item.key}
                 to={item.path}
                 end={item.path === "/"}
                 className={getNavLinkClass}
