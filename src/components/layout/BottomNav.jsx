@@ -4,11 +4,11 @@ import "./../../libs/fontawesome";
 import clsx from "clsx";
 
 const navItems = [
-  { path: "/project", icon: "folder-open", label: "專案" },
-  { path: "/today", icon: "home", label: "首頁" },
+  { key: "project", path: "/project", icon: "folder-open", label: "專案" },
+  { key: "today", path: "/view/today", icon: "home", label: "首頁" },
   null,
-  { path: "/calendar", icon: "calendar", label: "行事曆" },
-  { path: "/account", icon: "user", label: "帳戶" },
+  { key: "calendar", path: "/calendar", icon: "calendar", label: "行事曆" },
+  { key: "account", path: "/account", icon: "user", label: "帳戶" },
 ];
 
 export default function BottomNav() {

@@ -10,16 +10,28 @@ import RoundBtn from "../ui/RoundBtn";
 
 // { path(key,不加/), icon, iconSize = "xl", label }
 const NavItems = [
-  { path: "today", icon: "sun", label: "今日" },
-  { path: "upcoming", icon: "cloud-sun", label: "將來" },
-  { path: "this-week", icon: "calendar-week", label: "本週" },
+  { key: "today", path: "/view/today", icon: "sun", label: "今日" },
+  { key: "upcoming", path: "/view/upcoming", icon: "cloud-sun", label: "將來" },
+  {
+    key: "this-week",
+    path: "/view/this-week",
+    icon: "calendar-week",
+    label: "本週",
+  },
 ];
 
 const PersonalItems = [
-  { path: "personal", icon: "circle", label: "我的學習歷程" },
+  {
+    key: "personal",
+    path: "/project/personal",
+    icon: "circle",
+    label: "我的學習歷程",
+  },
 ];
 
-const TeamItems = [{ path: "team", icon: "circle", label: "公司專案" }];
+const TeamItems = [
+  { key: "team", path: "/project/team", icon: "circle", label: "公司專案" },
+];
 
 export default function SideBar() {
   const [isFolderOpen, setIsFolderOpen] = useState({
@@ -27,10 +39,10 @@ export default function SideBar() {
     team: true,
   });
 
-  const handleFolderToggle = (key) => {
+  const handleFolderToggle = (folderKey) => {
     setIsFolderOpen((prev) => ({
       ...prev,
-      [key]: !prev[key],
+      [folderKey]: !prev[folderKey],
     }));
   };
 
@@ -60,7 +72,7 @@ export default function SideBar() {
         <div className="flex flex-col gap-1 border-b border-gray-200">
           {NavItems.map((item) => (
             <NavLinkField
-              key={item.path}
+              key={item.key}
               path={item.path}
               icon={item.icon}
               label={item.label}
@@ -88,11 +100,26 @@ export default function SideBar() {
       {/* Footer: 行事曆 & 設定 */}
       <nav className="flex flex-col mt-auto w-64 gap-1 border-t border-gray-200">
         {/* 已完成 */}
-        <NavLinkField path="done" icon="check" label="已完成" />
+        <NavLinkField
+          key="done"
+          path="/view/done"
+          icon="check"
+          label="已完成"
+        />
         {/* 行事曆 */}
-        <NavLinkField path="calendar" icon="calendar" label="行事曆" />
+        <NavLinkField
+          key="calendar"
+          path="calendar"
+          icon="calendar"
+          label="行事曆"
+        />
         <div className="border-t border-gray-200 shadow-inner">
-          <NavLinkField path="settings" icon="gear" label="設定" />
+          <NavLinkField
+            key="settings"
+            path="/settings"
+            icon="gear"
+            label="設定"
+          />
         </div>
       </nav>
     </aside>
