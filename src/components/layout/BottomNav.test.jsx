@@ -1,0 +1,62 @@
+import { describe, it, expect, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import BottomNav from "./BottomNav";
+
+vi.mock("@fortawesome/react-fontawesome", () => ({
+  FontAwesomeIcon: (props) => {
+    return <i data-testid={`icon-${props.icon}`} />;
+  },
+}));
+
+const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
+  return render(
+    <MemoryRouter initialEntries={initialEntries}>
+      <Routes>
+        <Route path="*" element={ui} />
+      </Routes>
+    </MemoryRouter>
+  );
+};
+
+describe("BottomNav 整合測試", () => {
+  it("應渲染所有 導航連結 與 新增按鈕", () => {
+    renderWithRouter(<BottomNav />);
+
+    // 測試導航連結
+    expect(screen.getByRole("link", { name: "主題" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "首頁" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "行事曆" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "帳戶" })).toBeInTheDocument();
+
+    // 測試新增任務按鈕
+    expect(
+      screen.getByRole("button", { name: "新增任務" })
+    ).toBeInTheDocument();
+  });
+
+  it("當處於對應路徑時，應有相應的 class", () => {
+    renderWithRouter(<BottomNav />, { initialEntries: ["/project"] });
+
+    const projectLink = screen.getByRole("link", { name: "主題" });
+    const homeLink = screen.getByRole("link", { name: "首頁" });
+
+    // 測試 active 狀態的按鈕是否亮起，不為 active 狀態的反之
+    expect(projectLink).toHaveClass("text-blue-500");
+    expect(homeLink).toHaveClass("text-gray-500");
+  });
+
+  it("當點擊新增按鈕時，應呼叫 onAddTaskClick 函式", async () => {
+    const user = userEvent.setup();
+    const handleAddTaskClick = vi.fn();
+
+    renderWithRouter(<BottomNav onAddTaskClick={handleAddTaskClick} />);
+
+    const addTaskButton = screen.getByRole("button", { name: "新增任務" });
+    await user.click(addTaskButton);
+
+    // 測試是否被呼叫了 1 次
+    expect(handleAddTaskClick).toHaveBeenCalledTimes(1);
+  });
+});

@@ -8,7 +8,7 @@ const navItems = [
   {
     path: "/project",
     icon: "folder-open",
-    label: "專案",
+    label: "主題",
   },
   { path: "/view", icon: "home", label: "首頁" },
   null,
@@ -16,7 +16,7 @@ const navItems = [
   { path: "/account", icon: "user", label: "帳戶" },
 ];
 
-export default function BottomNav() {
+export default function BottomNav({ onAddTaskClick }) {
   const getNavLinkClass = ({ isActive }) =>
     clsx(
       "flex flex-col items-center justify-center gap-1 transition-colors duration-200 border-radius-xl",
@@ -26,8 +26,10 @@ export default function BottomNav() {
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 h-16">
       {/*  新增任務 按鈕 */}
-      <Link
-        to="/add-task"
+      <button
+        type="button"
+        onClick={onAddTaskClick}
+        aria-label="新增任務"
         className={clsx(
           // 定位 class
           "absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/3",
@@ -38,7 +40,7 @@ export default function BottomNav() {
         )}
       >
         <FontAwesomeIcon icon="plus" size="2x" fixedWidth />
-      </Link>
+      </button>
 
       {/* 底部導航欄 */}
       <nav className="relative h-full bg-white/60 backdrop-blur-xs">
