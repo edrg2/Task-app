@@ -23,14 +23,14 @@ const NavItems = [
 const PersonalItems = [
   {
     key: "personal",
-    path: "/project/personal",
+    path: "/project/personal/a",
     icon: "circle",
     label: "我的學習歷程",
   },
 ];
 
 const TeamItems = [
-  { key: "team", path: "/project/team", icon: "circle", label: "公司專案" },
+  { key: "team", path: "/project/team/b", icon: "circle", label: "公司專案" },
 ];
 
 export default function SideBar() {
@@ -82,6 +82,7 @@ export default function SideBar() {
         <NavFolder
           title="個人"
           folderKey="personal"
+          folderpath="/project/personal"
           icon="user"
           items={PersonalItems}
           isOpen={isFolderOpen.personal}
@@ -90,6 +91,7 @@ export default function SideBar() {
         <NavFolder
           title="團隊"
           folderKey="team"
+          folderpath="/project/team"
           icon="users"
           items={TeamItems}
           isOpen={isFolderOpen.team}

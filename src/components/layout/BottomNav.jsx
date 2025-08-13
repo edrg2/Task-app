@@ -4,7 +4,12 @@ import "./../../libs/fontawesome";
 import clsx from "clsx";
 
 const navItems = [
-  { key: "project", path: "/project", icon: "folder-open", label: "專案" },
+  {
+    key: "project",
+    path: "/project/personal",
+    icon: "folder-open",
+    label: "專案",
+  },
   { key: "today", path: "/view/today", icon: "home", label: "首頁" },
   null,
   { key: "calendar", path: "/calendar", icon: "calendar", label: "行事曆" },

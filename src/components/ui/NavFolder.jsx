@@ -12,6 +12,7 @@ import RoundBtn from "./RoundBtn";
 export default memo(function NavFolder({
   title,
   folderKey,
+  folderpath,
   icon,
   items,
   isOpen,
@@ -23,7 +24,8 @@ export default memo(function NavFolder({
       <div className="relative">
         {/* 主要導覽按鈕 */}
         <NavLink
-          to={`/${folderKey}`}
+          key={folderKey}
+          to={folderpath}
           className={({ isActive }) =>
             cn(
               "flex w-full items-center gap-2 px-4 py-3 rounded-md text-sm font-medium transition-colors duration-200 pr-10", // pr-10 為按鈕留出空間
@@ -70,8 +72,8 @@ export default memo(function NavFolder({
           >
             {items.map((item) => (
               <NavLinkField
-                key={item.path}
-                path={`/${item.path}`}
+                key={item.key}
+                path={item.path}
                 icon={item.icon}
                 iconSize="2xs"
                 label={item.label}
