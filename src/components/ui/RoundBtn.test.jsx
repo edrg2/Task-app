@@ -9,7 +9,7 @@ vi.mock("@fortawesome/react-fontawesome", () => ({
   },
 }));
 
-describe("RoundBtn", () => {
+describe("RoundBtn 元件測試", () => {
   it("應正確的渲染 icon 與預設 props", () => {
     const iconName = "plus";
     render(<RoundBtn icon={iconName} />);
@@ -53,12 +53,13 @@ describe("RoundBtn", () => {
     expect(buttonLg).toHaveClass("p-2.5");
   });
 
-  it("應渲染自訂義的 className", () => {
-    render(<RoundBtn icon="plus" className="test-class" />);
+  it("應正確合併自訂的 className", () => {
+    render(<RoundBtn icon="plus" className="custom-class" />);
 
-    // 測試是否有自訂義的 class
+    // 檢查加入新 class 的同時，保留原本的 class
     const button = screen.getByRole("button");
-    expect(button).toHaveClass("test-class");
+    expect(button).toHaveClass("custom-class");
+    expect(button).toHaveClass("inline-flex", "items-center");
   });
 
   it("當 showBadge 為 true 時，應正確渲染通知紅點", () => {

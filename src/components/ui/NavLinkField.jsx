@@ -6,6 +6,7 @@ import "../../utils/fontawesome";
 
 export default function NavLinkField({
   path,
+  end = true,
   icon,
   iconSize = "xl",
   label,
@@ -19,11 +20,10 @@ export default function NavLinkField({
     );
 
   return (
-    <NavLink to={path} className={NavLinkClass}>
+    <NavLink to={path} end={end} className={NavLinkClass}>
       <FontAwesomeIcon
         icon={icon}
         size={iconSize}
-        end={true}
         data-testid={`icon-${icon}`}
         fixedWidth
       />
