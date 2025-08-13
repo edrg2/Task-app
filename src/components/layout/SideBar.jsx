@@ -84,7 +84,7 @@ export default function SideBar({ onNotificationClick }) {
         <NavFolder
           title="個人"
           folderKey="personal"
-          folderpath="/project/personal"
+          folderPath="/project/personal"
           icon="user"
           items={PersonalItems}
           isOpen={isFolderOpen.personal}
@@ -93,7 +93,7 @@ export default function SideBar({ onNotificationClick }) {
         <NavFolder
           title="團隊"
           folderKey="team"
-          folderpath="/project/team"
+          folderPath="/project/team"
           icon="users"
           items={TeamItems}
           isOpen={isFolderOpen.team}
