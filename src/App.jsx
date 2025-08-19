@@ -4,7 +4,7 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import Layout from "./components/layout/Layout";
-import ViewLayout from "./feature/home-view/ViewLayout";
+import ViewLayout from "./feature/home-view/layout/ViewLayout";
 import ProjectLayout from "./feature/project/ProjectLayout";
 
 import TaskViewPage from "./feature/home-view/TaskViewPage";
