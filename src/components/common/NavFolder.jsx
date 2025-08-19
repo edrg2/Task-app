@@ -1,4 +1,4 @@
-// SideBar資料夾 (含 NavLinkField RoundBtn )
+// SideBar資料夾 (含 AppNavLink RoundBtn )
 import { memo } from "react";
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -7,8 +7,8 @@ import "../../utils/fontawesome";
 import cn from "../../utils/cn";
 
 // ui components
-import NavLinkField from "./NavLinkField";
-import RoundBtn from "./RoundBtn";
+import AppNavLink from "./AppNavLink";
+import RoundBtn from "../ui/RoundBtn";
 
 export default memo(function NavFolder({
   title,
@@ -78,7 +78,7 @@ export default memo(function NavFolder({
             className="overflow-hidden flex flex-col gap-1 pl-6 border-l-4 border-blue-500"
           >
             {items.map((item) => (
-              <NavLinkField
+              <AppNavLink
                 key={item.path}
                 path={item.path}
                 icon={item.icon}

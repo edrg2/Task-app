@@ -1,12 +1,12 @@
 // Layout 子元件 側邊導覽列
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "../../utils/fontawesome";
 
 // ui components
-import NavLinkField from "../ui/NavLinkField";
-import NavFolder from "../ui/NavFolder";
+import AppNavLink from "../common/AppNavLink";
+import NavFolder from "../common/NavFolder";
 import RoundBtn from "../ui/RoundBtn";
 
 // { path, icon, iconSize = "xl", label }
@@ -73,7 +73,7 @@ export default function SideBar({ onNotificationClick }) {
       <nav className="flex flex-col">
         <div className="flex flex-col gap-1 border-b border-gray-200">
           {NavItems.map((item) => (
-            <NavLinkField
+            <AppNavLink
               key={item.path}
               path={item.path}
               icon={item.icon}
@@ -104,14 +104,14 @@ export default function SideBar({ onNotificationClick }) {
       {/* Footer: 行事曆 & 設定 */}
       <nav className="flex flex-col mt-auto w-64 gap-1 border-t border-gray-200">
         {/* 已完成 */}
-        <NavLinkField path="/view/done" icon="check" label="已完成" />
+        <AppNavLink path="/view/done" icon="check" label="已完成" />
 
         {/* 行事曆 */}
-        <NavLinkField path="calendar" icon="calendar" label="行事曆" />
+        <AppNavLink path="calendar" icon="calendar" label="行事曆" />
 
         {/* 設定 */}
         <div className="border-t border-gray-200 shadow-inner">
-          <NavLinkField path="/settings" icon="gear" label="設定" />
+          <AppNavLink path="/settings" icon="gear" label="設定" />
         </div>
       </nav>
     </aside>

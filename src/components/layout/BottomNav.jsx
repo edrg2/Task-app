@@ -1,6 +1,7 @@
 // Layout 子元件 底部導覽欄
 import { NavLink } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import AppNavLink from "../common/AppNavLink";
 import "../../utils/fontawesome";
 import clsx from "clsx";
 
@@ -17,12 +18,6 @@ const navItems = [
 ];
 
 export default function BottomNav({ onAddTaskClick }) {
-  const getNavLinkClass = ({ isActive }) =>
-    clsx(
-      "flex flex-col items-center justify-center gap-1 transition-colors duration-200 border-radius-xl",
-      isActive ? "text-blue-500" : "text-gray-500 hover:text-blue-600"
-    );
-
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 h-16">
       {/*  新增任務 按鈕 */}
@@ -57,15 +52,14 @@ export default function BottomNav({ onAddTaskClick }) {
             }
 
             return (
-              <NavLink
+              <AppNavLink
                 key={item.path}
-                to={item.path}
-                end={false}
-                className={getNavLinkClass}
-              >
-                <FontAwesomeIcon icon={item.icon} size="2x" fixedWidth />
-                <span className="text-xs">{item.label}</span>
-              </NavLink>
+                path={item.path}
+                variant="bottomNav"
+                icon={item.icon}
+                iconSize="2x"
+                label={item.label}
+              />
             );
           })}
         </div>

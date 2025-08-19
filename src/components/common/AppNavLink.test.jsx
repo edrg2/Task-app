@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
-import NavLinkField from "./NavLinkField";
+import AppNavLink from "./AppNavLink";
 
 vi.mock("@fortawesome/react-fontawesome", () => ({
   FontAwesomeIcon: (props) => {
@@ -19,7 +19,7 @@ const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
   );
 };
 
-describe("NavLinkField 元件測試", () => {
+describe("AppNavLink 元件測試", () => {
   const defaultProps = {
     path: "/home",
     icon: "home",
@@ -27,7 +27,7 @@ describe("NavLinkField 元件測試", () => {
   };
 
   it("應正確的渲染 label 與 icon", () => {
-    renderWithRouter(<NavLinkField {...defaultProps} />);
+    renderWithRouter(<AppNavLink {...defaultProps} />);
 
     // 測試連結是否存在，並且有正確的文字
     const link = screen.getByRole("link", { name: "首頁" });
@@ -39,7 +39,7 @@ describe("NavLinkField 元件測試", () => {
   });
 
   it("當元件未被啟用時，應有預設的 class", () => {
-    renderWithRouter(<NavLinkField {...defaultProps} />, {
+    renderWithRouter(<AppNavLink {...defaultProps} />, {
       initialEntries: ["/other-page"],
     });
 
@@ -51,7 +51,7 @@ describe("NavLinkField 元件測試", () => {
   });
 
   it("當元件被啟用時，應有相應的啟用 class", () => {
-    renderWithRouter(<NavLinkField {...defaultProps} />, {
+    renderWithRouter(<AppNavLink {...defaultProps} />, {
       initialEntries: ["/home"],
     });
 
@@ -63,9 +63,7 @@ describe("NavLinkField 元件測試", () => {
   });
 
   it("應正確合併自訂的 className", () => {
-    renderWithRouter(
-      <NavLinkField {...defaultProps} className="custom-class" />
-    );
+    renderWithRouter(<AppNavLink {...defaultProps} className="custom-class" />);
 
     // 測試加入新 class 的同時，保留原本的 class
     const link = screen.getByRole("link");
