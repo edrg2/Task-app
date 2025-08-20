@@ -10,18 +10,21 @@ const variants = {
     base: "flex items-center gap-2 px-4 py-3 rounded-md text-sm font-medium",
     active: "bg-blue-500 text-white",
     inactive: "text-gray-700 hover:bg-gray-200",
+    text: "text-sm",
   },
   // BottomNav 樣式
   bottomNav: {
-    base: "flex flex-col items-center justify-center gap-1 border-radius-xl",
-    active: "text-blue-500",
-    inactive: "text-gray-500 hover:text-blue-600",
+    base: "flex flex-col items-center justify-center gap-1 rounded-xl border-radius-xl",
+    active: "text-blue-500 hover:bg-gray-200 bg-white shadow-md",
+    inactive: "text-gray-500 hover:bg-gray-200",
+    text: "text-xs",
   },
   // MobileHeader Tabs 樣式
   mobileTab: {
-    base: "flex-1 py-3 px-2 text-center text-sm font-medium",
-    active: "border-b-2 border-blue-500 text-blue-600",
-    inactive: "text-gray-500 hover:text-gray-700",
+    base: "flex-1 rounded-lg py-2 px-2 text-center text-sm font-medium",
+    active: "bg-blue-500 text-white shadow-md",
+    inactive: "text-gray-700 hover:bg-gray-200",
+    text: "text-sm",
   },
 };
 
@@ -38,7 +41,7 @@ export default function AppNavLink({
 
   const NavLinkClass = ({ isActive }) =>
     cn(
-      " transition-colors duration-200",
+      "transition-colors duration-200",
       selectedVariant.base,
       isActive ? selectedVariant.active : selectedVariant.inactive,
       className
@@ -54,9 +57,7 @@ export default function AppNavLink({
           fixedWidth
         />
       )}
-      <span className={variant === "bottomNav" ? "text-xs" : "text-sm"}>
-        {label}
-      </span>
+      <span className={selectedVariant.text}>{label}</span>
     </NavLink>
   );
 }
