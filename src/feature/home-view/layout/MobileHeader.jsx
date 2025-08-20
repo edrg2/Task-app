@@ -1,26 +1,121 @@
-import { NavLink } from "react-router-dom";
-import NavLinkField from "../../../components/common/AppNavLink";
+import { useState, useRef, useEffect } from "react";
+import { useOutletContext } from "react-router-dom";
+import { motion } from "framer-motion";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import "./../../../utils/fontawesome";
+
+import AppNavLink from "../../../components/common/AppNavLink";
+import RoundBtn from "../../../components/ui/RoundBtn";
 
 const TabItems = [
-  { path: "/view/today", icon: "sun", label: "今日" },
-  { path: "/view/upcoming", icon: "cloud-sun", label: "將來" },
-  {
-    path: "/view/this-week",
-    icon: "calendar-week",
-    label: "本週",
-  },
+  { path: "/view/today", label: "今日" },
+  { path: "/view/upcoming", label: "將來" },
+  { path: "/view/this-week", label: "本週" },
 ];
 
 export default function MobileHeader() {
+  const [isSearchActive, setIsSearchActive] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const searchInputRef = useRef(null);
+  const { toggleSideBar } = useOutletContext();
+
+  useEffect(() => {
+    if (isSearchActive && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [isSearchActive]);
+
+  const handleSearch = () => {
+    if (!searchTerm.trim()) return;
+    console.log("正在執行搜尋", searchTerm);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      handleSearch();
+    }
+  };
+
   return (
-    <header className="flex gap-4">
-      <button>漢堡選單</button>
-      <nav>
-        {TabItems.map((item) => {
-          //   <NavLinkField />
-        })}
-      </nav>
-      <button>{/* 搜尋按鈕，點擊按鈕時，nav消失，input入場並focus */}</button>
+    <header className="flex h-16 items-center gap-4 px-4 overflow-hidden bg-white/70 backdrop-blur-xs">
+      {isSearchActive ? (
+        <motion.div
+          key="go-Back"
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+        >
+          <button
+            onClick={() => setIsSearchActive(false)}
+            aria-label="返回導覽"
+            className="text-gray-600 cursor-pointer"
+          >
+            <FontAwesomeIcon icon="arrow-left" size="xl" />
+          </button>
+        </motion.div>
+      ) : (
+        <motion.div
+          key="menu"
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+        >
+          <button
+            onClick={toggleSideBar}
+            aria-label="打開主選單"
+            className="text-gray-600 cursor-pointer"
+          >
+            <FontAwesomeIcon icon="bars" size="xl" />
+          </button>
+        </motion.div>
+      )}
+
+      <div className="flex-1">
+        {isSearchActive ? (
+          <motion.div
+            key="search-input"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+          >
+            <input
+              ref={searchInputRef}
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="搜尋..."
+              className="w-full py-2 pl-4 rounded-xl bg-white text-lg outline-none"
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="nav-tabs"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+          >
+            <nav className="flex gap-2 px-4">
+              {TabItems.map((item) => (
+                <AppNavLink
+                  key={item.path}
+                  path={item.path}
+                  variant="mobileTab"
+                  label={item.label}
+                />
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </div>
+
+      <RoundBtn
+        icon="search"
+        onClick={isSearchActive ? handleSearch : () => setIsSearchActive(true)}
+        size="lg"
+        aria-label={isSearchActive ? "執行搜尋" : "開始搜尋"}
+        className="text-gray-600 cursor-pointer"
+      />
     </header>
   );
 }

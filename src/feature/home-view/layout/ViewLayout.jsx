@@ -5,7 +5,7 @@ import DesktopHeader from "./DesktopHeader";
 export default function ViewLayout() {
   return (
     <div className="flex flex-col">
-      <div className="block md:hidden">
+      <div className="block md:hidden z-30">
         {/* 手機頂部功能列 */}
         <MobileHeader />
       </div>

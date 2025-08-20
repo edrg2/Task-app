@@ -22,9 +22,5 @@ export default function TaskViewPage() {
     }
   }, [viewType]);
 
-  return (
-    <div>
-      <p>{viewPages}</p>
-    </div>
-  );
+  return <div>{viewPages}</div>;
 }
