@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import cn from "../../utils/cn";
 import "../../utils/fontawesome";
 
 // ui components
@@ -34,7 +35,7 @@ const TeamItems = [
   { path: "/project/team/b", icon: "circle", label: "公司專案" },
 ];
 
-export default function SideBar({ onNotificationClick }) {
+export default function SideBar({ isMobileOpen, onNotificationClick }) {
   const [isFolderOpen, setIsFolderOpen] = useState({
     personal: true,
     team: true,
@@ -48,7 +49,18 @@ export default function SideBar({ onNotificationClick }) {
   };
 
   return (
-    <aside className="flex flex-col h-full w-64 bg-white border-r border-gray-200 shadow-md">
+    <aside
+      className={cn(
+        // 通用樣式
+        "absolute inset-y-0 left-0 flex flex-col h-full w-64 border-r border-gray-200 bg-white shadow-md",
+        // 動畫效果
+        "transform transition-transform duration-200 ease-in-out",
+        // 桌面版的靜態樣式
+        "md:static md:translate-x-0",
+        // 手機版的動態樣式：根據 isMobileOpen 決定位置
+        isMobileOpen ? "translate-x-0" : "-translate-x-full"
+      )}
+    >
       {/* Header: 使用者資訊 & 通知 */}
       <div className="flex items-center justify-between gap-4 pr-4 py-2 shadow-md">
         {/* 使用者資訊 */}

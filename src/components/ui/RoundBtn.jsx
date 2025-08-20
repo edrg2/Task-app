@@ -49,7 +49,7 @@ export default function RoundBtn({
       <FontAwesomeIcon
         icon={icon}
         size={currentSize.icon}
-        data-testId={`icon-${icon}`}
+        data-testid={`icon-${icon}`}
         fixedWidth
       />
       {/* 通知紅點 */}
@@ -57,7 +57,7 @@ export default function RoundBtn({
         <span
           className={cn("absolute bg-red-500 rounded-full", currentSize.badge)}
           aria-hidden="true"
-          data-testId="notification-badge"
+          data-testid="notification-badge"
         ></span>
       )}
     </button>

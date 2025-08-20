@@ -1,21 +1,40 @@
 // 輸出口 全局導覽Layout
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 import BottomNav from "./BottomNav";
 import SideBar from "./SideBar";
 
 export default function Layout() {
+  const [isSideBarOpen, setIsSideBarOpen] = useState(false);
+  const toggleSideBar = () => setIsSideBarOpen((prev) => !prev);
+  const closeSideBar = () => setIsSideBarOpen(false);
+
+  const outletContext = {
+    toggleSideBar: toggleSideBar,
+  };
+
   return (
-    <div className="flex flex-col h-screen md:flex-row">
+    <div className="relative flex flex-col h-screen md:flex-row">
       {/* 側邊導覽列 SideBar (電腦模式) */}
-      <div className="hidden md:block">
-        <SideBar />
+      <div className="z-50">
+        <SideBar isMobileOpen={isSideBarOpen} />
       </div>
-      {/* 主要內容 MainContent (各分頁Pages) */}
+
+      {isSideBarOpen && (
+        <div
+          onClick={closeSideBar}
+          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          aria-hidden="true"
+        />
+      )}
+
+      {/* 主要內容 MainContent (各分頁Layouts & Pages) */}
       <div className="flex-1 overflow-y-auto pb-16 md:pb-0 bg-gray-300">
-        <Outlet />
+        <Outlet context={outletContext} />
       </div>
+
       {/* 底部導覽欄 BottomNav (手機模式) */}
-      <div className="block md:hidden">
+      <div className="block md:hidden z-30">
         <BottomNav />
       </div>
     </div>
