@@ -18,9 +18,5 @@ export default function ProjectListPage() {
     }
   }, [projectType]);
 
-  return (
-    <div>
-      <p>{listPages}</p>
-    </div>
-  );
+  return <div>{listPages}</div>;
 }

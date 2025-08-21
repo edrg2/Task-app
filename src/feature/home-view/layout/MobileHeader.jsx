@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "./../../../utils/fontawesome";
+import "../../../utils/fontawesome";
 
 import AppNavLink from "../../../components/common/AppNavLink";
 import RoundBtn from "../../../components/ui/RoundBtn";
@@ -13,7 +13,7 @@ const TabItems = [
   { path: "/view/this-week", label: "本週" },
 ];
 
-export default function MobileHeader() {
+export default function MobileHeader({ actionSlot }) {
   const [isSearchActive, setIsSearchActive] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const searchInputRef = useRef(null);
@@ -77,6 +77,7 @@ export default function MobileHeader() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
+            className="relative flex items-center gap-2"
           >
             <input
               ref={searchInputRef}
@@ -87,13 +88,18 @@ export default function MobileHeader() {
               placeholder="搜尋..."
               className="w-full py-2 pl-4 rounded-xl bg-white text-lg outline-none"
             />
+            {actionSlot && (
+              <div className="absolute right-3 top-2 flex gap-2">
+                {actionSlot}
+              </div>
+            )}
           </motion.div>
         ) : (
           <motion.div
             key="nav-tabs"
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: 10 }}
           >
             <nav className="flex gap-2 px-4">
               {TabItems.map((item) => (
