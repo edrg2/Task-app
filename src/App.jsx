@@ -3,9 +3,8 @@ import {
   Navigate,
   RouterProvider,
 } from "react-router-dom";
-import Layout from "./components/layout/Layout";
-import ViewLayout from "./feature/home-view/layout/AppPageLayout";
-import ProjectLayout from "./feature/project/ProjectLayout";
+import Layout from "./components/layout/AppLayout";
+import PageLayout from "./components/layout/PageLayout";
 
 import TaskViewPage from "./feature/home-view/TaskViewPage";
 import ProjectListPage from "./feature/project/ProjectListPage";
@@ -24,7 +23,7 @@ const router = createBrowserRouter([
       // 主頁View Pages (Today, Upcoming, This Week, Done)
       {
         path: "view",
-        element: <ViewLayout />,
+        element: <PageLayout />,
         children: [
           { index: true, element: <Navigate to="today" replace /> },
           { path: ":viewType", element: <TaskViewPage /> },
@@ -34,7 +33,7 @@ const router = createBrowserRouter([
       // 主題頁Project Pages (Personal, Team)
       {
         path: "project",
-        element: <ProjectLayout />,
+        element: <PageLayout />,
         children: [
           { index: true, element: <Navigate to="personal" replace /> },
           { path: ":projectType", element: <ProjectListPage /> },

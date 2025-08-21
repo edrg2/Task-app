@@ -1,4 +1,4 @@
-import MobileHeader from "./MobileHeader";
+import MobileHeader from "./PageMobileHeader";
 
 export default function MobileViewLayout({ children }) {
   return (

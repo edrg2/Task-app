@@ -2,10 +2,10 @@ import { useState, useRef, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import "../../../utils/fontawesome";
+import "../../utils/fontawesome";
 
-import AppNavLink from "../../../components/common/AppNavLink";
-import RoundBtn from "../../../components/ui/RoundBtn";
+import AppNavLink from "../common/AppNavLink";
+import RoundBtn from "../ui/RoundBtn";
 
 const TabItems = [
   { path: "/view/today", label: "今日" },

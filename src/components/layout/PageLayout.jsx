@@ -1,8 +1,8 @@
 import { Outlet } from "react-router-dom";
-import MobilePageLayout from "./MobilePageLayout";
-import DesktopPageLayout from "./DesktopPageLayout";
+import MobilePageLayout from "./PageMobileLayout";
+// import DesktopPageLayout from "./DesktopPageLayout";
 
-import RoundBtn from "../../../components/ui/RoundBtn";
+import RoundBtn from "../ui/RoundBtn";
 
 export default function ViewLayout() {
   const viewActionSlot = (
@@ -21,10 +21,8 @@ export default function ViewLayout() {
         </MobilePageLayout>
       </div>
       <div className="hidden md:block h-full">
-        {/* 電腦頂部功能列 */}
-        <DesktopPageLayout>
-          <Outlet />
-        </DesktopPageLayout>
+        {/* 電腦Grid網格功能欄 */}
+        <Outlet />
       </div>
     </>
   );
