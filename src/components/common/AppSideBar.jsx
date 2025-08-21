@@ -6,8 +6,8 @@ import cn from "../../utils/cn";
 import "../../utils/fontawesome";
 
 // ui components
-import AppNavLink from "../common/AppNavLink";
-import NavFolder from "../common/NavFolder";
+import AppNavLink from "../ui/AppNavLink";
+import NavFolder from "../ui/NavFolder";
 import RoundBtn from "../ui/RoundBtn";
 
 // { path, icon, iconSize = "xl", label }

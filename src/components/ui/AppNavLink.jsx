@@ -15,7 +15,7 @@ const variants = {
   // BottomNav 樣式
   bottomNav: {
     base: "flex flex-col items-center justify-center gap-1 rounded-xl border-radius-xl",
-    active: "text-blue-500 hover:bg-gray-200 bg-white shadow-md",
+    active: "text-blue-500 hover:bg-gray-100 bg-white shadow-md",
     inactive: "text-gray-500 hover:bg-gray-200",
     text: "text-xs",
   },

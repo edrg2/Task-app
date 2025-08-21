@@ -8,7 +8,7 @@ import cn from "../../utils/cn";
 
 // ui components
 import AppNavLink from "./AppNavLink";
-import RoundBtn from "../ui/RoundBtn";
+import RoundBtn from "./RoundBtn";
 
 export default memo(function NavFolder({
   title,

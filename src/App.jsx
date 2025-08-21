@@ -26,7 +26,10 @@ const router = createBrowserRouter([
         element: <PageLayout />,
         children: [
           { index: true, element: <Navigate to="today" replace /> },
-          { path: ":viewType", element: <TaskViewPage /> },
+          {
+            path: ":viewType",
+            element: <TaskViewPage />,
+          },
         ],
       },
 
@@ -36,7 +39,10 @@ const router = createBrowserRouter([
         element: <PageLayout />,
         children: [
           { index: true, element: <Navigate to="personal" replace /> },
-          { path: ":projectType", element: <ProjectListPage /> },
+          {
+            path: ":projectType",
+            element: <ProjectListPage />,
+          },
           { path: ":projectType/:projectId", element: <ProjectPage /> },
         ],
       },

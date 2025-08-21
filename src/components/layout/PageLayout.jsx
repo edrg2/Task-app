@@ -1,28 +1,27 @@
-import { Outlet } from "react-router-dom";
-import MobilePageLayout from "./PageMobileLayout";
-// import DesktopPageLayout from "./DesktopPageLayout";
-
-import RoundBtn from "../ui/RoundBtn";
+import { Outlet, useMatches } from "react-router-dom";
+import MobileHeader from "../common/PageMobileHeader";
 
 export default function ViewLayout() {
-  const viewActionSlot = (
-    <>
-      <RoundBtn icon="up-down" aria-label="排序" size="sm" />
-      <RoundBtn icon="filter" aria-label="篩選" size="sm" />
-    </>
-  );
+  const matches = useMatches();
+  const currentRoute = matches.findLast((match) => match.handle);
+
+  const ActionSlot = currentRoute?.handle?.ActionSlot;
+  const actionSlotInstance = ActionSlot ? <ActionSlot /> : null;
 
   return (
     <>
-      <div className="block md:hidden h-full">
+      <div className="flex flex-col h-full md:hidden">
         {/* 手機頂部功能列 */}
-        <MobilePageLayout>
+        <MobileHeader actionSlot={actionSlotInstance} />
+        <main className="flex-1 overflow-y-auto p-6">
           <Outlet />
-        </MobilePageLayout>
+        </main>
       </div>
       <div className="hidden md:block h-full">
         {/* 電腦Grid網格功能欄 */}
-        <Outlet />
+        <main className="flex-1 overflow-y-auto p-6">
+          <Outlet />
+        </main>
       </div>
     </>
   );

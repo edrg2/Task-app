@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import "../../utils/fontawesome";
 
-import AppNavLink from "../common/AppNavLink";
+import AppNavLink from "../ui/AppNavLink";
 import RoundBtn from "../ui/RoundBtn";
 
 const TabItems = [
@@ -43,7 +43,6 @@ export default function MobileHeader({ actionSlot }) {
           key="go-Back"
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
         >
           <button
             onClick={() => setIsSearchActive(false)}
@@ -58,7 +57,6 @@ export default function MobileHeader({ actionSlot }) {
           key="menu"
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.5 }}
         >
           <button
             onClick={toggleSideBar}
@@ -76,7 +74,6 @@ export default function MobileHeader({ actionSlot }) {
             key="search-input"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
             className="relative flex items-center gap-2"
           >
             <input
@@ -88,18 +85,17 @@ export default function MobileHeader({ actionSlot }) {
               placeholder="搜尋..."
               className="w-full py-2 pl-4 rounded-xl bg-white text-lg outline-none"
             />
-            {actionSlot && (
-              <div className="absolute right-3 top-2 flex gap-2">
-                {actionSlot}
-              </div>
-            )}
+            <div className="absolute right-3 top-2 flex gap-2">
+              <RoundBtn icon="up-down" aria-label="排序" size="sm" />
+              <RoundBtn icon="filter" aria-label="篩選" size="sm" />
+              {actionSlot}
+            </div>
           </motion.div>
         ) : (
           <motion.div
             key="nav-tabs"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 10 }}
           >
             <nav className="flex gap-2 px-4">
               {TabItems.map((item) => (

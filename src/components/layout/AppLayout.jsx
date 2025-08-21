@@ -1,8 +1,8 @@
 // 輸出口 全局導覽Layout
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
-import BottomNav from "./AppBottomNav";
-import SideBar from "./AppSideBar";
+import BottomNav from "../common/AppBottomNav";
+import SideBar from "../common/AppSideBar";
 
 export default function Layout() {
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);

@@ -1,6 +1,6 @@
 // Layout 子元件 底部導覽欄
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import AppNavLink from "../common/AppNavLink";
+import AppNavLink from "../ui/AppNavLink";
 import "../../utils/fontawesome";
 import clsx from "clsx";
 
