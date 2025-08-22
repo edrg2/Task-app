@@ -1,3 +1,7 @@
 export default function AccountPage() {
-  return;
+  return (
+    <div>
+      <p>Account Page</p>
+    </div>
+  );
 }

@@ -7,16 +7,18 @@ import "../../utils/fontawesome";
 import AppNavLink from "../ui/AppNavLink";
 import RoundBtn from "../ui/RoundBtn";
 
-const TabItems = [
-  { path: "/view/today", label: "今日" },
-  { path: "/view/upcoming", label: "將來" },
-  { path: "/view/this-week", label: "本週" },
-];
-
-export default function MobileHeader({ actionSlot }) {
+export default function PageMobileHeader({
+  tabs = [],
+  onSearch,
+  searchPlaceholder = "搜尋...",
+  onSortClick,
+  onFilterClick,
+}) {
   const [isSearchActive, setIsSearchActive] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
   const searchInputRef = useRef(null);
+
+  // 接收來自 AppLayout 的 context
   const { toggleSideBar } = useOutletContext();
 
   useEffect(() => {
@@ -27,7 +29,9 @@ export default function MobileHeader({ actionSlot }) {
 
   const handleSearch = () => {
     if (!searchTerm.trim()) return;
-    console.log("正在執行搜尋", searchTerm);
+    if (onSearch && searchTerm.trim()) {
+      onSearch(searchTerm);
+    }
   };
 
   const handleKeyDown = (event) => {
@@ -82,13 +86,22 @@ export default function MobileHeader({ actionSlot }) {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="搜尋..."
+              placeholder={searchPlaceholder}
               className="w-full py-2 pl-4 rounded-xl bg-white text-lg outline-none"
             />
             <div className="absolute right-3 top-2 flex gap-2">
-              <RoundBtn icon="up-down" aria-label="排序" size="sm" />
-              <RoundBtn icon="filter" aria-label="篩選" size="sm" />
-              {actionSlot}
+              <RoundBtn
+                icon="up-down"
+                onClick={onSortClick}
+                aria-label="排序"
+                size="sm"
+              />
+              <RoundBtn
+                icon="filter"
+                onClick={onFilterClick}
+                aria-label="篩選"
+                size="sm"
+              />
             </div>
           </motion.div>
         ) : (
@@ -98,7 +111,7 @@ export default function MobileHeader({ actionSlot }) {
             animate={{ opacity: 1, y: 0 }}
           >
             <nav className="flex gap-2 px-4">
-              {TabItems.map((item) => (
+              {tabs.map((item) => (
                 <AppNavLink
                   key={item.path}
                   path={item.path}

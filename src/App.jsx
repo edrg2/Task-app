@@ -12,6 +12,8 @@ import ProjectPage from "./feature/project/ProjectPage";
 import CalendarPage from "./feature/calendar/CalendarPage";
 import AccountPage from "./feature/account/AccountPage";
 
+import { viewConfig, projectConfig } from "./utils/pagesConfig";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -24,6 +26,7 @@ const router = createBrowserRouter([
       {
         path: "view",
         element: <PageLayout />,
+        handle: { config: viewConfig },
         children: [
           { index: true, element: <Navigate to="today" replace /> },
           {
@@ -37,6 +40,7 @@ const router = createBrowserRouter([
       {
         path: "project",
         element: <PageLayout />,
+        handle: { config: projectConfig },
         children: [
           { index: true, element: <Navigate to="personal" replace /> },
           {

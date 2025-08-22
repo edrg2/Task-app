@@ -1,4 +1,4 @@
-export default function DesktopPageLayout({ children }) {
+export default function PageDesktopLayout({ children }) {
   return (
     <div className="h-full p-6">
       {/* 
