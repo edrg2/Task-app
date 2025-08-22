@@ -22,7 +22,10 @@ export default function PageLayout() {
 
   return (
     <>
-      <div className="flex flex-col h-full md:hidden">
+      <div
+        className="flex flex-col h-full md:hidden"
+        data-testid="mobile-layout"
+      >
         {/* 手機頂部功能列 */}
         <MobileHeader
           tabs={tabs}
@@ -30,12 +33,13 @@ export default function PageLayout() {
           searchPlaceholder={searchPlaceholder}
           onSortClick={handleSortBtnClick}
           onFilterClick={handleFilterBtnClick}
+          data-testid="pageMobileHeader"
         />
         <main className="flex-1 overflow-y-auto p-6">
           <Outlet />
         </main>
       </div>
-      <div className="hidden md:block h-full">
+      <div className="hidden md:block h-full" data-testid="desktop-layout">
         {/* 電腦Grid網格功能欄 */}
         <main className="flex-1 overflow-y-auto p-6">
           <Outlet />
