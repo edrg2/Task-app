@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import BottomNav from "./BottomNav";
+import AppBottomNav from "./AppBottomNav";
 
 vi.mock("@fortawesome/react-fontawesome", () => ({
   FontAwesomeIcon: (props) => {
@@ -22,7 +22,7 @@ const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
 
 describe("BottomNav 元件測試", () => {
   it("應渲染所有 導航連結 與 新增按鈕", () => {
-    renderWithRouter(<BottomNav />);
+    renderWithRouter(<AppBottomNav />);
 
     // 測試導航連結
     expect(screen.getByRole("link", { name: "主題" })).toBeInTheDocument();
@@ -37,7 +37,7 @@ describe("BottomNav 元件測試", () => {
   });
 
   it("應在導航欄中間渲染一個空白佔位符", () => {
-    renderWithRouter(<BottomNav />);
+    renderWithRouter(<AppBottomNav />);
 
     // 測試空白佔位符是否存在
     const placeholder = screen.getByTestId("nav-placeholder");
@@ -45,7 +45,7 @@ describe("BottomNav 元件測試", () => {
   });
 
   it("當在對應路徑的子路由裡，也應保持啟用狀態(end: false)", () => {
-    renderWithRouter(<BottomNav />, {
+    renderWithRouter(<AppBottomNav />, {
       initialEntries: ["/project/some-detail"],
     });
 
@@ -56,7 +56,7 @@ describe("BottomNav 元件測試", () => {
   });
 
   it("當處於對應路徑時，應有相應的 class", () => {
-    renderWithRouter(<BottomNav />, { initialEntries: ["/project"] });
+    renderWithRouter(<AppBottomNav />, { initialEntries: ["/project"] });
 
     const projectLink = screen.getByRole("link", { name: "主題" });
     const homeLink = screen.getByRole("link", { name: "首頁" });
@@ -70,7 +70,7 @@ describe("BottomNav 元件測試", () => {
     const user = userEvent.setup();
     const handleAddTaskClick = vi.fn();
 
-    renderWithRouter(<BottomNav onAddTaskClick={handleAddTaskClick} />);
+    renderWithRouter(<AppBottomNav onAddTaskClick={handleAddTaskClick} />);
 
     const addTaskButton = screen.getByRole("button", { name: "新增任務" });
     await user.click(addTaskButton);

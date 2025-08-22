@@ -1,8 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
-import SideBar from "./SideBar";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import AppSideBar from "./AppSideBar";
 
 vi.mock("@fortawesome/react-fontawesome", () => ({
   FontAwesomeIcon: (props) => {
@@ -22,9 +22,9 @@ const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
 
 describe("SideBar 整合測試", () => {
   it("應正確渲染所有主要導航和使用者資訊", () => {
-    renderWithRouter(<SideBar />);
+    renderWithRouter(<AppSideBar />);
 
-    //測試使用者與通知按鈕
+    // 測試使用者與通知按鈕
     expect(screen.getByRole("link", { name: "使用者" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "查看通知" })
@@ -41,7 +41,7 @@ describe("SideBar 整合測試", () => {
 
   it("點擊其中一個資料夾時，不應影響另一個資料夾的狀態", async () => {
     const user = userEvent.setup();
-    renderWithRouter(<SideBar />);
+    renderWithRouter(<AppSideBar />);
 
     const personalFolderButton = screen.getByRole("button", {
       name: "個人資料夾 已展開",
@@ -69,7 +69,7 @@ describe("SideBar 整合測試", () => {
 
   it("點擊資料夾開關按鈕時，應能正確顯示/隱藏子項目", async () => {
     const user = userEvent.setup();
-    renderWithRouter(<SideBar />);
+    renderWithRouter(<AppSideBar />);
 
     const initialButton = screen.getByRole("button", {
       name: "個人資料夾 已展開",
@@ -77,20 +77,25 @@ describe("SideBar 整合測試", () => {
 
     // 測試資料夾是否已閉合
     await user.click(initialButton);
-    expect(
-      screen.getByRole("button", { name: "個人資料夾 已收合" })
-    ).toBeInTheDocument();
-
-    // 測試資料夾是否再次展開
     const closedButton = screen.getByRole("button", {
       name: "個人資料夾 已收合",
     });
-    await user.click(closedButton);
     expect(closedButton).toBeInTheDocument();
+
+    // 測試資料夾是否再次展開
+    await user.click(closedButton);
+    expect(
+      screen.getByRole("button", { name: "個人資料夾 已展開" })
+    ).toBeInTheDocument();
+
+    // 測試 "以收合" 的按鈕是否 "不存在"
+    expect(
+      screen.queryByRole("button", { name: "個人資料夾 已收合" })
+    ).not.toBeInTheDocument();
   });
 
   it("點擊導航連結時，應有 active 狀態", () => {
-    renderWithRouter(<SideBar />, { initialEntries: ["/view/today"] });
+    renderWithRouter(<AppSideBar />, { initialEntries: ["/view/today"] });
 
     const todayLink = screen.getByRole("link", { name: "今日" });
     const upcomingLink = screen.getByRole("link", { name: "將來" });
@@ -104,7 +109,9 @@ describe("SideBar 整合測試", () => {
     const user = userEvent.setup();
     const handleNotificationClick = vi.fn();
 
-    renderWithRouter(<SideBar onNotificationClick={handleNotificationClick} />);
+    renderWithRouter(
+      <AppSideBar onNotificationClick={handleNotificationClick} />
+    );
 
     const notificationButton = screen.getByRole("button", {
       name: "查看通知",
@@ -113,5 +120,27 @@ describe("SideBar 整合測試", () => {
 
     // 測試是否被呼叫 1 次
     expect(handleNotificationClick).toHaveBeenCalledTimes(1);
+  });
+
+  it("應根據 isMobileOpen 來切換手機版的顯示狀態", () => {
+    let { unmount } = renderWithRouter(<AppSideBar isMobileOpen={true} />);
+    let asideElement = screen.getByTestId("aside-test");
+
+    // 測試 isMobileOpen 為 true 的情況下，應將 SideBar 滑出
+    expect(asideElement).toHaveClass("translate-x-0");
+    expect(asideElement).not.toHaveClass("-translate-x-full");
+
+    // 清理 DOM
+    unmount();
+
+    ({ unmount } = renderWithRouter(<AppSideBar isMobileOpen={false} />));
+    asideElement = screen.getByTestId("aside-test");
+
+    // 測試 isMobileOpen 為 false 的情況下，應將 SideBar 收合
+    expect(asideElement).toHaveClass("-translate-x-full");
+    expect(asideElement).not.toHaveClass("translate-x-0");
+
+    // 清理
+    unmount();
   });
 });

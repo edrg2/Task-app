@@ -1,4 +1,4 @@
-// Layout 子元件 側邊導覽列
+// AppLayout 子元件 側邊導覽列
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -50,6 +50,7 @@ export default function SideBar({ isMobileOpen, onNotificationClick }) {
 
   return (
     <aside
+      data-testid="aside-test"
       className={cn(
         // 通用樣式
         "absolute inset-y-0 left-0 flex flex-col h-full w-64 border-r border-gray-200 bg-white shadow-md",

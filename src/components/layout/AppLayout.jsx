@@ -20,6 +20,7 @@ export default function Layout() {
         <SideBar isMobileOpen={isSideBarOpen} />
       </div>
 
+      {/* 暗色遮罩 */}
       {isSideBarOpen && (
         <div
           onClick={closeSideBar}
