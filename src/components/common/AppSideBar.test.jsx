@@ -124,7 +124,7 @@ describe("SideBar 整合測試", () => {
 
   it("應根據 isMobileOpen 來切換手機版的顯示狀態", () => {
     let { unmount } = renderWithRouter(<AppSideBar isMobileOpen={true} />);
-    let asideElement = screen.getByTestId("aside-test");
+    let asideElement = screen.getByTestId("sidebar");
 
     // 測試 isMobileOpen 為 true 的情況下，應將 SideBar 滑出
     expect(asideElement).toHaveClass("translate-x-0");
@@ -134,7 +134,7 @@ describe("SideBar 整合測試", () => {
     unmount();
 
     ({ unmount } = renderWithRouter(<AppSideBar isMobileOpen={false} />));
-    asideElement = screen.getByTestId("aside-test");
+    asideElement = screen.getByTestId("sidebar");
 
     // 測試 isMobileOpen 為 false 的情況下，應將 SideBar 收合
     expect(asideElement).toHaveClass("-translate-x-full");

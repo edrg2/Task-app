@@ -26,6 +26,7 @@ export default function Layout() {
           onClick={closeSideBar}
           className="fixed inset-0 z-40 bg-black/50 md:hidden"
           aria-hidden="true"
+          data-testid="dark-overlay"
         />
       )}
 

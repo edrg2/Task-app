@@ -18,7 +18,10 @@ const navItems = [
 
 export default function BottomNav({ onAddTaskClick }) {
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-16">
+    <div
+      className="fixed bottom-0 left-0 right-0 h-16"
+      data-testid="bottom-nav"
+    >
       {/*  新增任務 按鈕 */}
       <button
         type="button"
