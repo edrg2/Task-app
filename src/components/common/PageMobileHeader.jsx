@@ -1,3 +1,4 @@
+// PageLayout 子元件 上方功能列 ( home-view 首頁、project 主題頁 )
 import { useState, useRef, useEffect } from "react";
 import { useOutletContext } from "react-router-dom";
 import { motion } from "framer-motion";
@@ -53,7 +54,11 @@ export default function PageMobileHeader({
             aria-label="返回導覽"
             className="text-gray-600 cursor-pointer"
           >
-            <FontAwesomeIcon icon="arrow-left" size="xl" />
+            <FontAwesomeIcon
+              icon="arrow-left"
+              size="xl"
+              data-testid={`icon-arrow-left`}
+            />
           </button>
         </motion.div>
       ) : (
@@ -67,7 +72,7 @@ export default function PageMobileHeader({
             aria-label="打開主選單"
             className="text-gray-600 cursor-pointer"
           >
-            <FontAwesomeIcon icon="bars" size="xl" />
+            <FontAwesomeIcon icon="bars" size="xl" data-testid={`icon-bars`} />
           </button>
         </motion.div>
       )}
@@ -93,13 +98,13 @@ export default function PageMobileHeader({
               <RoundBtn
                 icon="up-down"
                 onClick={onSortClick}
-                aria-label="排序"
+                aria-label="排序選單"
                 size="sm"
               />
               <RoundBtn
                 icon="filter"
                 onClick={onFilterClick}
-                aria-label="篩選"
+                aria-label="篩選選單"
                 size="sm"
               />
             </div>
