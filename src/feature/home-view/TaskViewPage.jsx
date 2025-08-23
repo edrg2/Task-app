@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { useParams } from "react-router-dom";
+import CellTaskList from "../../components/common/CellTaskList";
 
 export default function TaskViewPage() {
   const { viewType } = useParams();
@@ -22,5 +23,10 @@ export default function TaskViewPage() {
     }
   }, [viewType]);
 
-  return <div>{viewPages}</div>;
+  return (
+    <div>
+      {viewPages}
+      <CellTaskList />
+    </div>
+  );
 }
