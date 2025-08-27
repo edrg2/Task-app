@@ -31,7 +31,7 @@ export default function Layout() {
       )}
 
       {/* 主要內容 MainContent (各分頁Layouts & Pages) */}
-      <div className="flex-1 overflow-y-auto pb-16 md:pb-0 bg-gray-300">
+      <div className="flex-1 overflow-y-auto pb-16 md:pb-0 bg-gray-200">
         <Outlet context={outletContext} />
       </div>
 
