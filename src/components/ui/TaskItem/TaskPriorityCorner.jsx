@@ -17,7 +17,7 @@ export default function PriorityCorner({ priority, isCompleted }) {
         "absolute top-0 left-0 h-0 w-0",
         "border-8 border-r-transparent border-b-transparent",
         priorityClasses[priority],
-        isCompleted && "opacity-25"
+        isCompleted && "opacity-50"
       )}
       title={`優先級: ${priority}`}
     />

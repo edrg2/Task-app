@@ -6,6 +6,8 @@ import {
 import Layout from "./components/layout/AppLayout";
 import PageLayout from "./components/layout/PageLayout";
 
+import TaskDetailModal from "./components/ui/TaskDetailModal";
+
 import TaskViewPage from "./feature/home-view/TaskViewPage";
 import ProjectListPage from "./feature/project/ProjectListPage";
 import ProjectPage from "./feature/project/ProjectPage";
@@ -60,5 +62,10 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  return <RouterProvider router={router} />;
+  return (
+    <>
+      <RouterProvider router={router} />
+      <TaskDetailModal />
+    </>
+  );
 }

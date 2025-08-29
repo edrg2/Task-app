@@ -6,13 +6,7 @@ import TaskMetadata from "./TaskMetadata";
 import TaskPriorityCorner from "./TaskPriorityCorner";
 import TaskActions from "./TaskActions";
 
-export default function TaskItem({
-  task,
-  onToggleComplete,
-  onSelectTask,
-  onEdit,
-  onDelete,
-}) {
+export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
   const {
     // === 基礎屬性 ===
     id,
@@ -32,8 +26,8 @@ export default function TaskItem({
     // === 時間與排程 ===
     dueDate = null,
     remind = null,
-    //   createdAt,
     //   recurrence = null,
+    //   createdAt,
 
     // === 優先級與排序 ===
     priority = "none",
@@ -49,7 +43,8 @@ export default function TaskItem({
       onClick={() => onSelectTask(id)}
       className={cn(
         "relative w-full bg-white rounded-xl rounded-tl-none shadow-sm overflow-hidden",
-        "transition-shadow duration-200 hover:shadow-md"
+        "transition-shadow duration-200 hover:shadow-md",
+        isCompleted && "opacity-60"
       )}
     >
       {/* --- 左側主要顯示區 --- */}
@@ -90,12 +85,7 @@ export default function TaskItem({
           className="ml-auto flex items-center gap-2"
           onClick={(e) => e.stopPropagation()}
         >
-          <TaskActions
-            dueDate={dueDate}
-            isCompleted={isCompleted}
-            onEdit={onEdit}
-            onDelete={onDelete}
-          />
+          <TaskActions dueDate={dueDate} isCompleted={isCompleted} />
         </div>
       </div>
     </div>

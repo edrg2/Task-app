@@ -52,7 +52,7 @@ export default function PageMobileHeader({
           <button
             onClick={() => setIsSearchActive(false)}
             aria-label="返回導覽"
-            className="text-gray-600 cursor-pointer"
+            className="p-2 text-gray-600 cursor-pointer"
           >
             <FontAwesomeIcon
               icon="arrow-left"
@@ -70,7 +70,7 @@ export default function PageMobileHeader({
           <button
             onClick={toggleSideBar}
             aria-label="打開主選單"
-            className="text-gray-600 cursor-pointer"
+            className="p-2 text-gray-600 cursor-pointer"
           >
             <FontAwesomeIcon icon="bars" size="xl" data-testid={`icon-bars`} />
           </button>

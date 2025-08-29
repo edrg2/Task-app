@@ -20,11 +20,11 @@ export default function Layout() {
         <SideBar isMobileOpen={isSideBarOpen} />
       </div>
 
-      {/* 暗色遮罩 */}
+      {/* Overlay 遮罩 */}
       {isSideBarOpen && (
         <div
           onClick={closeSideBar}
-          className="fixed inset-0 z-40 bg-black/50 md:hidden"
+          className="fixed inset-0 z-40 bg-black/70 md:hidden"
           aria-hidden="true"
           data-testid="dark-overlay"
         />

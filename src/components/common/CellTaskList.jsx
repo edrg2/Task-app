@@ -2,6 +2,7 @@ import { useSelector, useDispatch } from "react-redux";
 import {
   toggleTaskCompletion,
   deleteTask,
+  selectTask,
 } from "../../store/slices/tasksSlice";
 
 import TaskItem from "../ui/TaskItem";
@@ -14,8 +15,8 @@ export default function CellTaskList() {
     dispatch(toggleTaskCompletion(id));
   };
 
-  const handleDeleteTask = (id) => {
-    dispatch(deleteTask(id));
+  const handleSelectTask = (id) => {
+    dispatch(selectTask(id));
   };
 
   return (
@@ -25,7 +26,7 @@ export default function CellTaskList() {
           key={task.id}
           task={task}
           onToggleComplete={handleToggleComplete}
-          onDelete={handleDeleteTask}
+          onSelectTask={handleSelectTask}
         />
       ))}
     </div>

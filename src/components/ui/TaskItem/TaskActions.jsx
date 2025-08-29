@@ -21,13 +21,13 @@ export default function TaskActions({
 
       {/* 截止日期 */}
       {dueDate && (
-        <div className="text-xs text-gray-500 whitespace-nowrap">
+        <div className="mr-2 text-xs text-gray-500 whitespace-nowrap">
           {format(new Date(dueDate), "M月d日")}
         </div>
       )}
 
       {/* 顯示更多選項按鈕 (手機模式) */}
-      <div className="block md:hidden">
+      {/* <div className="block md:hidden">
         <RoundBtn
           icon="ellipsis"
           size="sm"
@@ -35,10 +35,10 @@ export default function TaskActions({
           // onClick={}
           className="text-gray-400 hover:text-blue-600"
         />
-      </div>
+      </div> */}
 
       {/* 編輯/刪除按鈕 (電腦模式) */}
-      <div className="hidden md:block">
+      {/* <div className="hidden md:block">
         <RoundBtn
           icon="pen-to-square"
           size="sm"
@@ -54,7 +54,7 @@ export default function TaskActions({
           onClick={() => onDelete(id)}
           className="text-gray-400 hover:text-red-600"
         />
-      </div>
+      </div> */}
     </>
   );
 }
