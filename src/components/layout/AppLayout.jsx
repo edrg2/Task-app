@@ -24,14 +24,14 @@ export default function Layout() {
       {isSideBarOpen && (
         <div
           onClick={closeSideBar}
-          className="fixed inset-0 z-40 bg-black/70 md:hidden"
+          className="fixed inset-0 z-40 bg-background-black/70 md:hidden"
           aria-hidden="true"
           data-testid="dark-overlay"
         />
       )}
 
       {/* 主要內容 MainContent (各分頁Layouts & Pages) */}
-      <div className="flex-1 overflow-y-auto pb-16 md:pb-0 bg-gray-200">
+      <div className="flex-1 overflow-y-auto pb-16 md:pb-0 bg-background-200">
         <Outlet context={outletContext} />
       </div>
 

@@ -31,16 +31,16 @@ export default function BottomNav({ onAddTaskClick }) {
           // 定位 class
           "absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/3",
           // 按鈕樣式 class
-          "flex h-16 w-16 items-center justify-center rounded-full bg-blue-500 text-white shadow-lg",
+          "flex h-16 w-16 items-center justify-center rounded-full bg-primary text-background shadow-lg",
           // 動畫效果 class
-          "transition-transform duration-300 ease-in-out hover:scale-110 hover:bg-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-300"
+          "transition-transform duration-300 ease-in-out hover:scale-110 hover:bg-primary-dark focus:outline-none focus:ring-4 focus:ring-primary-light"
         )}
       >
         <FontAwesomeIcon icon="plus" size="2x" fixedWidth />
       </button>
 
       {/* 底部導航欄 */}
-      <nav className="relative h-full bg-white/70 backdrop-blur-xs">
+      <nav className="relative h-full bg-background/70 backdrop-blur-xs">
         <div className="grid grid-cols-5 gap-2 h-full px-4">
           {navItems.map((item, index) => {
             if (!item) {

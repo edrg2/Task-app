@@ -58,7 +58,7 @@ export default function TaskDetailModal() {
         animate={{ opacity: 1, transition: { duration: 0.2 } }}
         exit={{ opacity: 0, transition: { duration: 0.2 } }}
         onClick={handleCloseModal}
-        className="fixed inset-0 bg-black/70 z-40 md:hidden"
+        className="fixed inset-0 bg-background-black/70 z-40 md:hidden"
       />
 
       {/* 任務詳情 Modal */}
@@ -71,7 +71,7 @@ export default function TaskDetailModal() {
         }}
         exit={{ y: "100%", opacity: 0, transition: { duration: 0.2 } }}
         className={
-          "fixed bottom-0 left-0 w-full h-[80vh] bg-white rounded-t-2xl shadow-lg z-50 flex flex-col p-2 md:hidden"
+          "fixed bottom-0 left-0 w-full h-[80vh] bg-background-white rounded-t-2xl shadow-lg z-50 flex flex-col p-2 md:hidden"
         }
       >
         {/* Modal Header */}
@@ -80,7 +80,7 @@ export default function TaskDetailModal() {
           <h1
             className={cn(
               "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-lg pt-2",
-              isCompleted && "line-through text-gray-600"
+              isCompleted && "line-through text-textcolor-lighter"
             )}
           >
             {content}

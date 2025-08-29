@@ -21,7 +21,7 @@ export default function TaskActions({
 
       {/* 截止日期 */}
       {dueDate && (
-        <div className="mr-2 text-xs text-gray-500 whitespace-nowrap">
+        <div className="mr-2 text-xs text-textcolor-light whitespace-nowrap">
           {format(new Date(dueDate), "M月d日")}
         </div>
       )}

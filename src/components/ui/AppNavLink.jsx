@@ -8,22 +8,22 @@ const variants = {
   // SideBar 樣式
   sideBar: {
     base: "flex items-center gap-2 px-4 py-3 rounded-md text-sm font-medium",
-    active: "bg-blue-500 text-white",
-    inactive: "text-gray-700 hover:bg-gray-200",
+    active: "bg-primary text-background",
+    inactive: "text-textcolor hover:bg-background-200",
     text: "text-sm",
   },
   // BottomNav 樣式
   bottomNav: {
     base: "flex flex-col items-center justify-center gap-1 rounded-xl border-radius-xl",
-    active: "text-blue-500 hover:bg-gray-100 bg-white shadow-md",
-    inactive: "text-gray-500 hover:bg-gray-200",
+    active: "text-primary hover:bg-background-100 bg-background shadow-md",
+    inactive: "text-textcolor-light hover:bg-background-200",
     text: "text-xs",
   },
   // MobileHeader Tabs 樣式
   mobileTab: {
     base: "flex-1 rounded-lg py-2 px-2 text-center text-sm font-medium",
-    active: "bg-blue-500 text-white shadow-md",
-    inactive: "text-gray-700 hover:bg-gray-200",
+    active: "bg-primary text-background shadow-md",
+    inactive: "text-textcolor hover:bg-background-200",
     text: "text-sm",
   },
 };

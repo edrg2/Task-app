@@ -6,8 +6,8 @@ export default function TaskContent({ content, tags, isCompleted }) {
       {/* 主要內容 */}
       <p
         className={cn(
-          "text-md text-gray-800 break-words",
-          isCompleted && "line-through text-gray-400"
+          "text-md text-textcolor break-words",
+          isCompleted && "line-through text-textcolor-lighter"
         )}
       >
         {content}
@@ -17,7 +17,7 @@ export default function TaskContent({ content, tags, isCompleted }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className="text-xs text-gray-400 font-medium whitespace-nowrap"
+          className="text-xs text-textcolor-lighter font-medium whitespace-nowrap"
         >
           #{tag}
         </span>

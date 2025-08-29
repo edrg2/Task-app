@@ -42,7 +42,7 @@ export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
     <div
       onClick={() => onSelectTask(id)}
       className={cn(
-        "relative w-full bg-white rounded-xl rounded-tl-none shadow-sm overflow-hidden",
+        "relative w-full bg-background-white rounded-xl rounded-tl-none shadow-sm overflow-hidden",
         "transition-shadow duration-200 hover:shadow-md",
         isCompleted && "opacity-60"
       )}

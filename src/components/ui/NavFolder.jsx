@@ -21,7 +21,7 @@ export default memo(function NavFolder({
   ...rest
 }) {
   return (
-    <div className="flex flex-col gap-1 border-b border-gray-200">
+    <div className="flex flex-col gap-1 border-b border-background-200">
       <div className="relative">
         {/* 主要導覽按鈕 */}
         <NavLink
@@ -31,8 +31,8 @@ export default memo(function NavFolder({
             cn(
               "flex w-full items-center gap-2 px-4 py-3 rounded-md text-sm font-medium transition-colors duration-200 pr-10", // pr-10 為按鈕留出空間
               isActive
-                ? "bg-blue-500 text-white"
-                : "text-gray-700 hover:bg-gray-100"
+                ? "bg-primary text-background"
+                : "text-textcolor hover:bg-background-200"
             )
           }
         >
@@ -59,8 +59,8 @@ export default memo(function NavFolder({
                 className={cn(
                   "absolute right-2 top-1/2 -translate-y-1/2",
                   isActive
-                    ? "text-white hover:text-white hover:bg-white/20"
-                    : "text-gray-500 hover:bg-gray-300"
+                    ? "text-background hover:text-background hover:bg-background/20"
+                    : "text-textcolor-light hover:bg-background-300"
                 )}
               />
             </>

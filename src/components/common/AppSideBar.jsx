@@ -53,7 +53,7 @@ export default function SideBar({ isMobileOpen, onNotificationClick }) {
       data-testid="sidebar"
       className={cn(
         // 通用樣式
-        "absolute inset-y-0 left-0 flex flex-col h-full w-64 border-r border-gray-200 bg-white shadow-md",
+        "absolute inset-y-0 left-0 flex flex-col h-full w-64 border-r border-background-200 bg-background-white shadow-md",
         // 動畫效果
         "transform transition-transform duration-200 ease-in-out",
         // 桌面版的靜態樣式
@@ -84,7 +84,7 @@ export default function SideBar({ isMobileOpen, onNotificationClick }) {
 
       {/* 導覽列 */}
       <nav className="flex flex-col">
-        <div className="flex flex-col gap-1 border-b border-gray-200">
+        <div className="flex flex-col gap-1 border-b border-background-200">
           {NavItems.map((item) => (
             <AppNavLink
               key={item.path}
@@ -115,7 +115,7 @@ export default function SideBar({ isMobileOpen, onNotificationClick }) {
       </nav>
 
       {/* Footer: 行事曆 & 設定 */}
-      <nav className="flex flex-col mt-auto w-64 gap-1 border-t border-gray-200">
+      <nav className="flex flex-col mt-auto w-64 gap-1 border-t border-background-200">
         {/* 已完成 */}
         <AppNavLink path="/view/done" icon="check" label="已完成" />
 
@@ -123,7 +123,7 @@ export default function SideBar({ isMobileOpen, onNotificationClick }) {
         <AppNavLink path="calendar" icon="calendar" label="行事曆" />
 
         {/* 設定 */}
-        <div className="border-t border-gray-200 shadow-inner">
+        <div className="border-t border-background-200 shadow-inner">
           <AppNavLink path="/settings" icon="gear" label="設定" />
         </div>
       </nav>

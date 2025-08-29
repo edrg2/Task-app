@@ -87,7 +87,7 @@ export default function TaskMetadata({
       {/* 子任務圖示 (Subtask Icon) */}
       {subTasks && subTasks.length > 0 && (
         <div
-          className="text-gray-400 hover:text-gray-500"
+          className="text-textcolor-lighter hover:text-textcolor-light"
           title={`有 ${subTasks.length} 個子任務`}
         >
           <FontAwesomeIcon icon="list-check" />
@@ -96,7 +96,10 @@ export default function TaskMetadata({
 
       {/* 備註圖示 (Note Icon) */}
       {note && (
-        <div className="text-gray-400 hover:text-gray-500" title="有備註">
+        <div
+          className="text-textcolor-lighter hover:text-textcolor-light"
+          title="有備註"
+        >
           <FontAwesomeIcon icon="file-lines" />
         </div>
       )}

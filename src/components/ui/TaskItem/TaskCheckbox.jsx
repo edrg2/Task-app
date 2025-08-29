@@ -16,12 +16,12 @@ export default function TaskCheckbox({ onToggle, isCompleted }) {
         className={cn(
           "h-6 w-6 rounded-full border-1 flex items-center justify-center cursor-pointer transition-all duration-200",
           isCompleted
-            ? "border-blue-400 bg-blue-400"
-            : "border-gray-400 hover:border-blue-500"
+            ? "border-primary bg-primary"
+            : "border-textcolor-light hover:border-primary"
         )}
       >
         {isCompleted && (
-          <FontAwesomeIcon icon="check" className="text-white text-sm" />
+          <FontAwesomeIcon icon="check" className="text-background text-sm" />
         )}
       </div>
     </button>

@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: oklch(0.715 0.143 215.221); /* cyan 500 */
+  --color-primary-light: oklch(0.828 0.111 230.318); /* sky 300 */
+  --color-primary-dark: oklch(0.609 0.126 221.723); /* cyan 600 */
+
+  --color-textcolor: oklch(0.372 0.044 257.287); /* slate 700 */
+  --color-textcolor-light: oklch(0.554 0.046 257.417); /* slate 500 */
+  --color-textcolor-lighter: oklch(0.704 0.04 256.788); /* slate 400 */
+
+  --color-background-white: oklch(1 0 0); /* white */
+  --color-background-black: oklch(0 0 0); /* black */
+  --color-background: oklch(0.985 0.001 106.423); /* stone 50 */
+  --color-background-100: oklch(0.97 0.001 106.424); /* stone 100 */
+  --color-background-200: oklch(0.923 0.003 48.717); /* stone 200 */
+  --color-background-300: oklch(0.869 0.005 56.366); /* stone 300 */
+}
+
+/* taskItem 的番茄鐘等元數據顏色 與 Modal按鈕 尚未統一管理 */
+
+/* secondary */

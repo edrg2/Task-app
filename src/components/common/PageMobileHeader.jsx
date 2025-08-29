@@ -42,7 +42,7 @@ export default function PageMobileHeader({
   };
 
   return (
-    <header className="flex h-16 items-center gap-4 px-4 overflow-hidden bg-white/70 backdrop-blur-xs">
+    <header className="flex h-16 items-center gap-4 px-4 overflow-hidden bg-background-white/70 backdrop-blur-xs">
       {isSearchActive ? (
         <motion.div
           key="go-Back"
@@ -52,7 +52,7 @@ export default function PageMobileHeader({
           <button
             onClick={() => setIsSearchActive(false)}
             aria-label="返回導覽"
-            className="p-2 text-gray-600 cursor-pointer"
+            className="p-2 text-textcolor-light cursor-pointer"
           >
             <FontAwesomeIcon
               icon="arrow-left"
@@ -70,7 +70,7 @@ export default function PageMobileHeader({
           <button
             onClick={toggleSideBar}
             aria-label="打開主選單"
-            className="p-2 text-gray-600 cursor-pointer"
+            className="p-2 text-textcolor-light cursor-pointer"
           >
             <FontAwesomeIcon icon="bars" size="xl" data-testid={`icon-bars`} />
           </button>
@@ -92,7 +92,7 @@ export default function PageMobileHeader({
               onChange={(e) => setSearchTerm(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={searchPlaceholder}
-              className="w-full py-2 pl-4 rounded-xl bg-white text-lg outline-none"
+              className="w-full py-2 pl-4 rounded-xl bg-background-white text-lg outline-none"
             />
             <div className="absolute right-3 top-2 flex gap-2">
               <RoundBtn
@@ -134,7 +134,7 @@ export default function PageMobileHeader({
         onClick={isSearchActive ? handleSearch : () => setIsSearchActive(true)}
         size="lg"
         aria-label={isSearchActive ? "執行搜尋" : "開始搜尋"}
-        className="text-gray-600 cursor-pointer"
+        className="text-textcolor-light cursor-pointer"
       />
     </header>
   );

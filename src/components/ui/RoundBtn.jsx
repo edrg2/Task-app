@@ -33,8 +33,8 @@ export default function RoundBtn({
   const finalAriaLabel = showBadge ? `${ariaLabel} (有新通知)` : ariaLabel;
 
   const btnClass = cn(
-    "relative inline-flex items-center justify-center rounded-full text-gray-500 cursor-pointer",
-    "transition-colors duration-200 hover:text-gray-800 hover:bg-gray-200",
+    "relative inline-flex items-center justify-center rounded-full text-textcolor-light cursor-pointer",
+    "transition-colors duration-200 hover:text-textcolor hover:bg-background-200",
     currentSize.button,
     className
   );
