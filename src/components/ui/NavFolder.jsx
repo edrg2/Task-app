@@ -75,7 +75,7 @@ export default memo(function NavFolder({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden flex flex-col gap-1 pl-6 border-l-4 border-blue-500"
+            className="overflow-hidden flex flex-col gap-1 pl-6 border-l-4 border-primary"
           >
             {items.map((item) => (
               <AppNavLink
