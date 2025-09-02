@@ -15,7 +15,6 @@
   --color-background: oklch(0.985 0.001 106.423); /* stone 50 - 其他 UI */
   --color-background-100: oklch(0.97 0.001 106.424); /* stone 100 */
   --color-background-200: oklch(0.923 0.003 48.717); /* stone 200 */
-  --color-background-300: oklch(0.869 0.005 56.366); /* stone 300 */
 }
 
 /* taskItem 的番茄鐘等元數據顏色 與 Modal按鈕 尚未統一管理 */

@@ -17,11 +17,6 @@ const tasksSlice = createSlice({
   name: "tasks",
   initialState,
   reducers: {
-    // 新增任務
-    addTask: (state, action) => {
-      state.items.push(action.payload);
-    },
-
     // 完成開關
     toggleTaskCompletion: (state, action) => {
       const existingTask = state.items.find(
@@ -29,6 +24,20 @@ const tasksSlice = createSlice({
       );
       if (existingTask) {
         existingTask.isCompleted = !existingTask.isCompleted;
+      }
+    },
+
+    // 新增任務
+    addTask: (state, action) => {
+      state.items.push(action.payload);
+    },
+
+    // 更新任務
+    updateTask: (state, action) => {
+      const { id, updates } = action.payload;
+      const existingTask = state.items.find((task) => task.id === id);
+      if (existingTask) {
+        Object.assign(existingTask, updates);
       }
     },
 
@@ -57,8 +66,9 @@ const tasksSlice = createSlice({
 });
 
 export const {
-  addTask,
   toggleTaskCompletion,
+  addTask,
+  updateTask,
   deleteTask,
   selectTask,
   clearSelectedTask,

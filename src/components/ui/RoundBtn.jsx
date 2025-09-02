@@ -27,6 +27,7 @@ export default function RoundBtn({
   "aria-label": ariaLabel = "圓形按鈕",
   className,
   showBadge = false,
+  ...rest
 }) {
   const currentSize = sizeClasses[size] || sizeClasses.md;
 
@@ -45,6 +46,7 @@ export default function RoundBtn({
       onClick={onClick}
       className={btnClass}
       aria-label={finalAriaLabel}
+      {...rest}
     >
       <FontAwesomeIcon
         icon={icon}
