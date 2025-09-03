@@ -1,21 +1,26 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useForm, FormProvider } from "react-hook-form";
+import { useForm, FormProvider, useFieldArray } from "react-hook-form";
 // import { yupResolver } from "@hookform/resolvers/yup";
 // import * as yup from "yup";
 import { format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  clearSelectedTask,
   deleteTask,
   updateTask,
-} from "../../store/slices/tasksSlice";
+  toggleSubTaskCompletion,
+  addSubTask,
+  deleteSubTask,
+  clearSelectedTask,
+} from "../../../store/slices/tasksSlice";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
-import cn from "../../utils/cn";
-import "../../utils/fontawesome";
+import cn from "../../../utils/cn";
+import "../../../utils/fontawesome";
 
-import RoundBtn from "./RoundBtn";
+import RoundBtn from "../RoundBtn";
+import FirstFolder from "./firstFolder";
+import SecondFolder from "./secondFolder";
 
 export default function TaskDetailModal() {
   // 資料夾
@@ -54,7 +59,7 @@ export default function TaskDetailModal() {
     formState: { isDirty, isValid },
   } = methods;
 
-  // 重製 react-hook-form
+  // 重置 react-hook-form
   useEffect(() => {
     if (selectedTask) {
       reset(selectedTask);
@@ -68,9 +73,29 @@ export default function TaskDetailModal() {
     handleCloseModal();
   };
 
-  if (!isDetailModalOpen || !selectedTask) {
-    return null;
-  }
+  // 子任務完成開關
+  const handleToggleSubTask = (subTaskId) => {
+    dispatch(
+      toggleSubTaskCompletion({ taskId: selectedTask.id, subTaskId: subTaskId })
+    );
+  };
+
+  // 新增子任務
+  const handleAddSubTask = (subTaskContent) => {
+    if (!subTaskContent.trim()) return;
+    dispatch(
+      addSubTask({ taskId: selectedTask.id, subTaskContent: subTaskContent })
+    );
+  };
+
+  // 刪除子任務
+  const handleDeleteSubTask = (subTaskId) => {
+    if (window.confirm("確定要刪除這個子任務嗎？")) {
+      dispatch(
+        deleteSubTask({ taskId: selectedTask.id, subTaskId: subTaskId })
+      );
+    }
+  };
 
   // 開啟所選的屬性彈窗
   const openSelectPopup = (field) => {
@@ -93,108 +118,26 @@ export default function TaskDetailModal() {
     setOpenFolderIndex(openFolderIndex === index ? 1 : index);
   };
 
+  if (!isDetailModalOpen || !selectedTask) {
+    return null;
+  }
+
   const folderContents = [
     {
       id: 1,
       title: "任務資訊",
-      content: (
-        <div className="py-4">
-          <div className="flex items-center justify-between py-2 border-b border-background-200">
-            <span className="text-textcolor-light">專案</span>
-            <button
-              type="button"
-              onClick={() => openSelectModal("project")} // 點擊打開專案選擇 Modal
-              className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 hover:bg-blue-200"
-            >
-              {selectedTask.project || "選擇專案"}
-            </button>
-          </div>
-          <div className="flex items-center justify-between py-2 border-b border-background-200">
-            <span className="text-textcolor-light">標籤</span>
-            <button
-              type="button"
-              onClick={() => openSelectModal("tags")} // 點擊打開標籤選擇 Modal
-              className="px-3 py-1 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200"
-            >
-              {selectedTask.tags && selectedTask.tags.length > 0
-                ? selectedTask.tags.join(", ")
-                : "添加標籤"}
-            </button>
-          </div>
-          <div className="flex items-center justify-between py-2 border-b border-background-200">
-            <span className="text-textcolor-light">優先級</span>
-            <button
-              type="button"
-              onClick={() => openSelectModal("priority")} // 點擊打開優先級選擇 Modal
-              className={`px-3 py-1 rounded-full ${
-                selectedTask.priority === "高"
-                  ? "bg-red-100 text-red-700"
-                  : selectedTask.priority === "中"
-                  ? "bg-yellow-100 text-yellow-700"
-                  : "bg-gray-100 text-gray-700"
-              } hover:opacity-80`}
-            >
-              {selectedTask.priority || "未設定"}
-            </button>
-          </div>
-          <div className="flex items-center justify-between py-2 border-b border-background-200">
-            <span className="text-textcolor-light">番茄鐘</span>
-            <button
-              type="button"
-              onClick={() => openSelectModal("promodoro")} // 點擊打開番茄鐘選擇 Modal
-              className="px-3 py-1 rounded-full bg-orange-100 text-orange-700 hover:bg-orange-200"
-            >
-              {selectedTask.promodoro
-                ? `${selectedTask.promodoro} 次`
-                : "設定次數"}
-            </button>
-          </div>
-          {/* 其他你可能有的屬性，例如：截止日期、提醒、重複等 */}
-          <div className="flex items-center justify-between py-2 border-b border-background-200">
-            <span className="text-textcolor-light">截止日期</span>
-            <button
-              type="button"
-              onClick={() => openSelectModal("dueDate")}
-              className="px-3 py-1 rounded-full bg-green-100 text-green-700 hover:bg-green-200"
-            >
-              {selectedTask.dueDate
-                ? format(new Date(selectedTask.dueDate), "yyyy-MM-dd")
-                : "設定日期"}
-            </button>
-          </div>
-          <div className="flex items-center justify-between py-2">
-            <span className="text-textcolor-light">提醒</span>
-            <button
-              type="button"
-              onClick={() => openSelectModal("remind")}
-              className="px-3 py-1 rounded-full bg-teal-100 text-teal-700 hover:bg-teal-200"
-            >
-              {selectedTask.remind ? "已設定" : "設定提醒"}
-            </button>
-          </div>
-        </div>
-      ),
+      content: <FirstFolder />,
     },
     {
       id: 2,
       title: "子任務與備註",
       content: (
-        <div className="py-4">
-          <div className="mb-4">
-            <h4 className="text-lg font-medium mb-2">子任務</h4>
-            {/* 這裡可以放置子任務列表和新增子任務的 UI */}
-            <p className="text-textcolor-light">尚無子任務</p>
-          </div>
-          <div>
-            <h4 className="text-lg font-medium mb-2">備註</h4>
-            <textarea
-              {...methods.register("note")}
-              className="w-full p-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-300"
-              placeholder="添加備註..."
-              rows="5"
-            ></textarea>
-          </div>
-        </div>
+        <SecondFolder
+          selectedTask={selectedTask}
+          onAddSubTask={handleAddSubTask}
+          onToggleSubTask={handleToggleSubTask}
+          onDeleteSubTask={handleDeleteSubTask}
+        />
       ),
     },
   ];
@@ -207,7 +150,7 @@ export default function TaskDetailModal() {
     tags,
     dueDate,
     remind,
-    recurrence,
+    // recurrence,
     createdAt,
     priority,
     isPinned,
@@ -267,7 +210,8 @@ export default function TaskDetailModal() {
                   {...methods.register("content")}
                   className={cn(
                     "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-sm pt-1 text-lg text-center focus:outline-none",
-                    isCompleted && "line-through text-textcolor-lighter"
+                    methods.watch("isCompleted") &&
+                      "line-through text-textcolor-lighter"
                   )}
                 />
                 <div className="flex gap-2">
@@ -322,8 +266,16 @@ export default function TaskDetailModal() {
               </div>
 
               {/* Modal Footer */}
-              <div className="fixed bottom-20 w-full h-12 flex flex-col justify-center text-right text-textcolor-light bg-background-white pr-12 border-t-1 border-background-200">
-                <p>創建於{createdAt}</p>
+              <div className="fixed bottom-20 w-full h-12 flex flex-col justify-center text-right text-textcolor-light bg-background-white pr-8 border-t-1 border-background-200">
+                <p>
+                  創建於{" "}
+                  {selectedTask.createdAt
+                    ? format(
+                        new Date(selectedTask.createdAt),
+                        "yyyy-MM-dd HH:mm"
+                      )
+                    : "N/A"}
+                </p>
               </div>
             </form>
           </FormProvider>

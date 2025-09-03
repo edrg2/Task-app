@@ -18,7 +18,7 @@ export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
       pName = "任務",
       pIcon = "inbox",
       pColor = "text-gray-600",
-      pBgColor = "bg-gray-100",
+      pBgColor = "bg-gray-200",
     } = {},
     subTasks = [],
     tags = [],

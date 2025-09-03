@@ -51,6 +51,43 @@ const tasksSlice = createSlice({
       }
     },
 
+    // 子任務完成開關
+    toggleSubTaskCompletion: (state, action) => {
+      const { taskId, subTaskId } = action.payload;
+      const task = state.items.find((task) => task.id === taskId);
+      if (task && task.subTasks) {
+        const subTask = task.subTasks.find((st) => st.id === subTaskId);
+        if (subTask) {
+          subTask.isCompleted = !subTask.isCompleted;
+        }
+      }
+    },
+
+    // 新增子任務
+    addSubTask: (state, action) => {
+      const { taskId, subTaskContent } = action.payload;
+      const task = state.items.find((task) => task.id === taskId);
+      if (task) {
+        if (!task.subTasks) {
+          task.subTasks = [];
+        }
+        task.subTasks.push({
+          id: String(Date.now()),
+          content: subTaskContent,
+          isCompleted: false,
+        });
+      }
+    },
+
+    // 刪除子任務
+    deleteSubTask: (state, action) => {
+      const { taskId, subTaskId } = action.payload;
+      const task = state.items.find((task) => task.id === taskId);
+      if (task && task.subTasks) {
+        task.subTasks = task.subTasks.filter((st) => st.id !== subTaskId);
+      }
+    },
+
     // 點選任務並開啟詳情 Modal
     selectTask: (state, action) => {
       state.selectTaskId = action.payload;
@@ -70,6 +107,9 @@ export const {
   addTask,
   updateTask,
   deleteTask,
+  toggleSubTaskCompletion,
+  addSubTask,
+  deleteSubTask,
   selectTask,
   clearSelectedTask,
 } = tasksSlice.actions;
