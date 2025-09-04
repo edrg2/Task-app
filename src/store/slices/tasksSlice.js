@@ -43,12 +43,10 @@ const tasksSlice = createSlice({
 
     // 刪除任務
     deleteTask: (state, action) => {
-      state.items = state.items.filter((task) => task.id !== action.payload);
-
-      if (state.selectTaskId === action.payload) {
-        state.selectTaskId = null;
-        state.isDetailModalOpen = false;
-      }
+      const taskIdToDelete = action.payload;
+      state.items = state.items.filter((task) => task.id !== taskIdToDelete);
+      state.isDetailModalOpen = false;
+      state.selectTaskId = null;
     },
 
     // 子任務完成開關

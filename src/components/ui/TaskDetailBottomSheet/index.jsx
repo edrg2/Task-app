@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { useForm, FormProvider, useFieldArray } from "react-hook-form";
+import { useForm, FormProvider } from "react-hook-form";
 // import { yupResolver } from "@hookform/resolvers/yup";
 // import * as yup from "yup";
 import { format } from "date-fns";
@@ -22,13 +22,16 @@ import RoundBtn from "../RoundBtn";
 import FirstFolder from "./firstFolder";
 import SecondFolder from "./secondFolder";
 
-export default function TaskDetailModal() {
+export default function TaskDetailBottomSheet() {
   // 資料夾
   const [openFolderIndex, setOpenFolderIndex] = useState(2);
+  const [isFolderAnimated, setIsFolderAnimated] = useState(false);
 
   // 屬性欄彈窗
-  const [isSelectPopupOpen, setIsSelectPopupOpen] = useState(false);
+  const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [currentSelectingField, setCurrentSelectingField] = useState(null);
+
+  // ========== 開啟選取任務相關 ==========
 
   const dispatch = useDispatch();
   const isDetailModalOpen = useSelector(
@@ -47,6 +50,9 @@ export default function TaskDetailModal() {
     setOpenFolderIndex(2);
   };
 
+  // ================ 結束 ===============
+  // ========== React-hook-form 相關 ==========
+
   // 初始化 react-hook-form
   const methods = useForm({
     // resolver: yupResolver(taskSchema), // 加入驗證解析器
@@ -62,16 +68,31 @@ export default function TaskDetailModal() {
   // 重置 react-hook-form
   useEffect(() => {
     if (selectedTask) {
-      reset(selectedTask);
+      reset({
+        ...selectedTask,
+        note: selectedTask.note || "",
+      });
     }
   }, [selectedTask, reset]);
 
   // 提交表單推送至 Redux
   const onSubmit = (data) => {
+    const updates = {
+      ...data,
+      note: data.note ? data.note.trim() : "",
+    };
     console.log("表單提交數據:", data);
-    dispatch(updateTask({ id: selectedTask.id, updates: data }));
+    dispatch(updateTask({ id: selectedTask.id, updates: updates }));
     handleCloseModal();
   };
+
+  // 儲存並上傳更新值
+  const handleSaveClick = () => {
+    handleSubmit(onSubmit)();
+  };
+
+  // ================= 結束 ===================
+  // ========== 子任務相關 ==========
 
   // 子任務完成開關
   const handleToggleSubTask = (subTaskId) => {
@@ -97,30 +118,33 @@ export default function TaskDetailModal() {
     }
   };
 
+  // ============ 結束 =============
+  // ========== 屬性窗相關 ==========
+
   // 開啟所選的屬性彈窗
-  const openSelectPopup = (field) => {
+  const openSelectModal = (field) => {
     setCurrentSelectingField(field);
-    setIsSelectPopupOpen(true);
+    setIsSelectModalOpen(true);
   };
 
   // 關閉所選的屬性彈窗
-  const closeSelectPopup = () => {
+  const closeSelectModal = () => {
     setCurrentSelectingField(null);
-    setIsSelectPopupOpen(false);
+    setIsSelectModalOpen(false);
   };
 
-  const handleSaveClick = () => {
-    handleSubmit(onSubmit)();
-  };
+  // ============= 結束 =============
+  // ========== 資料夾相關 ==========
 
   // 開關狀態
   const handleFolderClick = (index) => {
-    setOpenFolderIndex(openFolderIndex === index ? 1 : index);
+    if (openFolderIndex === index) {
+      setOpenFolderIndex(1);
+      setIsFolderAnimated(false);
+    } else {
+      setOpenFolderIndex(index);
+    }
   };
-
-  if (!isDetailModalOpen || !selectedTask) {
-    return null;
-  }
 
   const folderContents = [
     {
@@ -137,26 +161,24 @@ export default function TaskDetailModal() {
           onAddSubTask={handleAddSubTask}
           onToggleSubTask={handleToggleSubTask}
           onDeleteSubTask={handleDeleteSubTask}
+          isAnimated={isFolderAnimated}
         />
       ),
     },
   ];
 
-  const {
-    content,
-    isCompleted,
-    project,
-    subTasks,
-    tags,
-    dueDate,
-    remind,
-    // recurrence,
-    createdAt,
-    priority,
-    isPinned,
-    promodoro,
-    note,
-  } = selectedTask;
+  // ============= 結束 =============
+
+  // 刪除任務
+  const handleDeleteTask = () => {
+    if (window.confirm("確定要刪除這個任務嗎？")) {
+      dispatch(deleteTask(selectedTask.id));
+    }
+  };
+
+  if (!isDetailModalOpen || !selectedTask) {
+    return null;
+  }
 
   return (
     <AnimatePresence>
@@ -214,14 +236,17 @@ export default function TaskDetailModal() {
                       "line-through text-textcolor-lighter"
                   )}
                 />
+                {/* 置頂按鈕 */}
                 <div className="flex gap-2">
                   <RoundBtn
                     icon="thumbtack"
                     size="md"
                     className="hover:text-blue-500"
                   />
+                  {/* 刪除任務按鈕 */}
                   <RoundBtn
                     icon="trash"
+                    onClick={handleDeleteTask}
                     size="md"
                     className="hover:text-red-500"
                   />
@@ -255,7 +280,11 @@ export default function TaskDetailModal() {
                           animate={{ height: "453px", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
                           transition={{ duration: 0.2 }}
-                          className="overflow-hidden bg-background-100 px-8"
+                          onAnimationStart={() => {
+                            setIsFolderAnimated(false);
+                          }}
+                          onAnimationComplete={() => setIsFolderAnimated(true)}
+                          className="overflow-hidden bg-background-100"
                         >
                           {folder.content}
                         </motion.div>

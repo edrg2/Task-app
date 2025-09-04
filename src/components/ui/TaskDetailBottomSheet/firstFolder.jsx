@@ -21,12 +21,12 @@ export default function FirstFolder() {
       : "添加標籤";
 
   return (
-    <div className="py-4" onClick={(e) => e.stopPropagation()}>
-      <div className="flex items-center justify-between py-2 border-b border-background-200">
+    <div className="h-full p-8" onClick={(e) => e.stopPropagation()}>
+      <div className="flex items-center justify-between py-3 border-b border-background-200">
         <span className="text-textcolor-light">主題</span>
         <button
           type="button"
-          onClick={() => openSelectPopup("project")}
+          onClick={() => openSelectModal("project")}
           className={cn(
             "px-3 py-1 rounded-full",
             currentProject?.pBgColor || "bg-gray-200",
@@ -43,22 +43,22 @@ export default function FirstFolder() {
         </button>
       </div>
 
-      <div className="flex items-center justify-between py-2 border-b border-background-200">
+      <div className="flex items-center justify-between py-3 border-b border-background-200">
         <span className="text-textcolor-light">標籤</span>
         <button
           type="button"
-          onClick={() => openSelectPopup("tags")}
+          onClick={() => openSelectModal("tags")}
           className="px-3 py-1 rounded-full bg-gray-200 text-gray-600 hover:bg-gray-300 max-w-[150px] truncate"
         >
           {displayTags}
         </button>
       </div>
 
-      <div className="flex items-center justify-between py-2 border-b border-background-200">
+      <div className="flex items-center justify-between py-3 border-b border-background-200">
         <span className="text-textcolor-light">優先級</span>
         <button
           type="button"
-          onClick={() => openSelectPopup("priority")}
+          onClick={() => openSelectModal("priority")}
           className={cn(
             "px-3 py-1 rounded-full flex items-center gap-1",
             currentPriority === "high" && "bg-red-100 text-red-600",
@@ -94,11 +94,11 @@ export default function FirstFolder() {
         </button>
       </div>
 
-      <div className="flex items-center justify-between py-2 border-b border-background-200">
+      <div className="flex items-center justify-between py-3 border-b border-background-200">
         <span className="text-textcolor-light">番茄鐘</span>
         <button
           type="button"
-          onClick={() => openSelectPopup("promodoro")}
+          onClick={() => openSelectModal("promodoro")}
           className="px-3 py-1 rounded-full bg-red-100 text-textcolor hover:bg-red-200"
         >
           <div className="flex items-center gap-1">
@@ -115,11 +115,11 @@ export default function FirstFolder() {
         </button>
       </div>
 
-      <div className="flex items-center justify-between py-2 border-b border-background-200">
+      <div className="flex items-center justify-between py-3 border-b border-background-200">
         <span className="text-textcolor-light">截止日期</span>
         <button
           type="button"
-          onClick={() => openSelectPopup("dueDate")}
+          onClick={() => openSelectModal("dueDate")}
           className="px-3 py-1 rounded-full bg-teal-100 text-teal-700 hover:bg-teal-200"
         >
           <div className="flex items-center gap-1">
@@ -131,11 +131,11 @@ export default function FirstFolder() {
         </button>
       </div>
 
-      <div className="flex items-center justify-between py-2">
+      <div className="flex items-center justify-between py-3">
         <span className="text-textcolor-light">提醒</span>
         <button
           type="button"
-          onClick={() => openSelectPopup("remind")}
+          onClick={() => openSelectModal("remind")}
           className="px-3 py-1 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200"
         >
           <div className="flex items-center gap-1">

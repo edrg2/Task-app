@@ -35,7 +35,7 @@ export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
     promodoro: { estimated = 0, completed = 0 } = {},
 
     // === 備註與附件 ===
-    note = {},
+    note = "",
   } = task;
 
   return (

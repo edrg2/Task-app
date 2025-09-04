@@ -12,6 +12,7 @@ export default function SecondFolder({
   onAddSubTask,
   onToggleSubTask,
   onDeleteSubTask,
+  isAnimated,
 }) {
   const { register, watch } = useFormContext();
   const currentNote = watch("note");
@@ -26,12 +27,21 @@ export default function SecondFolder({
   };
 
   return (
-    <div className="py-4" onClick={(e) => e.stopPropagation()}>
-      <div className="mb-2">
-        <div className="flex items-baseline gap-2 py-2 border-b border-background-200">
-          <FontAwesomeIcon icon="list-check" size="md" />
+    <div
+      className={cn("h-full p-8", isAnimated && "overflow-y-auto")}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="mb-4">
+        <div className="flex items-center gap-2 py-2 border-b border-background-200">
+          <FontAwesomeIcon
+            icon="list-check"
+            size="md"
+            className="text-textcolor"
+          />
           <h4 className="text-lg font-medium text-textcolor">子任務</h4>
-          <span className="text-xs text-textcolor-lighter">無須儲存</span>
+          <span className="text-xs text-textcolor-lighter ml-auto mr-4">
+            無須儲存
+          </span>
         </div>
         {selectedTask.subTasks && selectedTask.subTasks.length > 0 ? (
           <ul className="flex flex-col gap-2 mt-2">
@@ -71,7 +81,7 @@ export default function SecondFolder({
         <div className="flex items-center gap-2 mt-2">
           <input
             type="text"
-            className="flex-grow pl-4 py-2 border rounded-md border-background-200 bg-background-white focus:outline-none focus:ring-1 focus:ring-textcolor"
+            className="flex-grow pl-4 py-2 border rounded-md border-background-200 bg-background-white focus:outline-none focus:ring-1 focus:ring-primary"
             placeholder="新增子任務..."
             value={newSubTaskContent}
             onChange={(e) => setNewSubTaskContent(e.target.value)}
@@ -92,17 +102,19 @@ export default function SecondFolder({
           </button>
         </div>
       </div>
-      <div className="border-t border-background-200">
+
+      {/* 備註區塊 */}
+      <div className="pt-2 border-t border-background-200">
         <div className="flex items-center gap-2 py-2 text-textcolor">
-          <FontAwesomeIcon icon="file-lines" />
+          <FontAwesomeIcon icon="file-lines" size="md" />
           <h4 className="text-lg font-medium">備註</h4>
         </div>
         <textarea
-          {...register("note")} // 正確使用從 useFormContext 獲取的 register
-          className="w-full p-2 border rounded-md border-background-200 bg-background-white focus:outline-none focus:ring-1 focus:ring-textcolor"
+          {...register("note")}
+          className="w-full p-2 border rounded-md border-background-200 bg-background-white focus:outline-none focus:ring-1 focus:ring-primary"
           placeholder="添加備註..."
           rows="5"
-          value={currentNote || ""} // 確保 textarea 顯示 currentNote 的值
+          value={currentNote || ""}
         ></textarea>
       </div>
     </div>

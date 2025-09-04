@@ -6,7 +6,7 @@ import {
 import Layout from "./components/layout/AppLayout";
 import PageLayout from "./components/layout/PageLayout";
 
-import TaskDetailModal from "./components/ui/TaskDetailModal";
+import TaskDetailBottomSheet from "./components/ui/TaskDetailBottomSheet";
 
 import TaskViewPage from "./feature/home-view/TaskViewPage";
 import ProjectListPage from "./feature/project/ProjectListPage";
@@ -65,7 +65,7 @@ export default function App() {
   return (
     <>
       <RouterProvider router={router} />
-      <TaskDetailModal />
+      <TaskDetailBottomSheet />
     </>
   );
 }
