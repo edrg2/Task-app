@@ -10,7 +10,7 @@ const initialState = {
 
   // 任務詳情
   selectTaskId: null,
-  isDetailModalOpen: false,
+  isDetailBottomSheetOpen: false,
 };
 
 const tasksSlice = createSlice({
@@ -45,57 +45,20 @@ const tasksSlice = createSlice({
     deleteTask: (state, action) => {
       const taskIdToDelete = action.payload;
       state.items = state.items.filter((task) => task.id !== taskIdToDelete);
-      state.isDetailModalOpen = false;
+      state.isDetailBottomSheetOpen = false;
       state.selectTaskId = null;
     },
 
-    // 子任務完成開關
-    toggleSubTaskCompletion: (state, action) => {
-      const { taskId, subTaskId } = action.payload;
-      const task = state.items.find((task) => task.id === taskId);
-      if (task && task.subTasks) {
-        const subTask = task.subTasks.find((st) => st.id === subTaskId);
-        if (subTask) {
-          subTask.isCompleted = !subTask.isCompleted;
-        }
-      }
-    },
-
-    // 新增子任務
-    addSubTask: (state, action) => {
-      const { taskId, subTaskContent } = action.payload;
-      const task = state.items.find((task) => task.id === taskId);
-      if (task) {
-        if (!task.subTasks) {
-          task.subTasks = [];
-        }
-        task.subTasks.push({
-          id: String(Date.now()),
-          content: subTaskContent,
-          isCompleted: false,
-        });
-      }
-    },
-
-    // 刪除子任務
-    deleteSubTask: (state, action) => {
-      const { taskId, subTaskId } = action.payload;
-      const task = state.items.find((task) => task.id === taskId);
-      if (task && task.subTasks) {
-        task.subTasks = task.subTasks.filter((st) => st.id !== subTaskId);
-      }
-    },
-
-    // 點選任務並開啟詳情 Modal
+    // 點選任務並開啟詳情 BottomSheet
     selectTask: (state, action) => {
       state.selectTaskId = action.payload;
-      state.isDetailModalOpen = true;
+      state.isDetailBottomSheetOpen = true;
     },
 
-    // 清除選中任務並關閉詳情 Modal
+    // 清除選中任務並關閉詳情 BottomSheet
     clearSelectedTask: (state) => {
       state.selectTaskId = null;
-      state.isDetailModalOpen = false;
+      state.isDetailBottomSheetOpen = false;
     },
   },
 });
@@ -105,9 +68,6 @@ export const {
   addTask,
   updateTask,
   deleteTask,
-  toggleSubTaskCompletion,
-  addSubTask,
-  deleteSubTask,
   selectTask,
   clearSelectedTask,
 } = tasksSlice.actions;

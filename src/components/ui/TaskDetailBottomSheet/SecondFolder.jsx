@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useFormContext } from "react-hook-form";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -8,27 +8,66 @@ import "../../../utils/fontawesome";
 import RoundBtn from "../RoundBtn";
 
 export default function SecondFolder({
-  selectedTask,
   onAddSubTask,
   onToggleSubTask,
   onDeleteSubTask,
-  isAnimated,
 }) {
-  const { register, watch } = useFormContext();
-  const currentNote = watch("note");
+  const { register, watch, setValue } = useFormContext();
+  const currentSubTasks = watch("subTasks") || [];
 
   const [newSubTaskContent, setNewSubTaskContent] = useState("");
 
   const handleAddNewSubTask = () => {
     if (newSubTaskContent.trim()) {
       onAddSubTask(newSubTaskContent.trim());
-      setNewSubTaskContent(""); // 清空輸入框
+      setNewSubTaskContent("");
     }
+  };
+
+  // 渲染 subTasks
+  const renderSubTasks = () => {
+    if (currentSubTasks.length === 0) {
+      return (
+        <p className="mt-2 pl-4 py-2 text-textcolor-lighter">尚無子任務</p>
+      );
+    }
+    return (
+      <ul className="flex flex-col gap-2 mt-2">
+        {currentSubTasks.map((subTask) => (
+          <li
+            key={subTask.id}
+            className="flex items-center gap-2 pl-4 pr-2 group"
+          >
+            <input
+              type="checkbox"
+              checked={subTask.isCompleted}
+              onChange={() => onToggleSubTask(subTask.id)}
+              className="form-checkbox h-4 w-4 text-blue-600 rounded"
+            />
+            <span
+              className={cn(
+                "flex-grow",
+                subTask.isCompleted && "line-through text-textcolor-lighter"
+              )}
+            >
+              {subTask.content}
+            </span>
+            <RoundBtn
+              icon="trash"
+              onClick={() => onDeleteSubTask(subTask.id)}
+              size="md"
+              className="hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
+              aria-label="刪除子任務"
+            />
+          </li>
+        ))}
+      </ul>
+    );
   };
 
   return (
     <div
-      className={cn("h-full p-8", isAnimated && "overflow-y-auto")}
+      className="h-full p-8 overflow-y-auto"
       onClick={(e) => e.stopPropagation()}
     >
       <div className="mb-4">
@@ -39,44 +78,10 @@ export default function SecondFolder({
             className="text-textcolor"
           />
           <h4 className="text-lg font-medium text-textcolor">子任務</h4>
-          <span className="text-xs text-textcolor-lighter ml-auto mr-4">
-            無須儲存
-          </span>
         </div>
-        {selectedTask.subTasks && selectedTask.subTasks.length > 0 ? (
-          <ul className="flex flex-col gap-2 mt-2">
-            {selectedTask.subTasks.map((subTask) => (
-              <li
-                key={subTask.id}
-                className="flex items-center gap-2 pl-4 pr-2 group"
-              >
-                <input
-                  type="checkbox"
-                  checked={subTask.isCompleted}
-                  onChange={() => onToggleSubTask(subTask.id)}
-                  className="form-checkbox h-4 w-4 text-blue-600 rounded"
-                />
-                <span
-                  className={cn(
-                    "flex-grow",
-                    subTask.isCompleted && "line-through text-textcolor-lighter"
-                  )}
-                >
-                  {subTask.content}
-                </span>
-                <RoundBtn
-                  icon="trash"
-                  onClick={() => onDeleteSubTask(subTask.id)}
-                  size="md"
-                  className="hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity"
-                  aria-label="刪除子任務"
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="mt-2 pl-4 py-2 text-textcolor-lighter">尚無子任務</p>
-        )}
+
+        {renderSubTasks()}
+
         {/* 新增子任務的 UI */}
         <div className="flex items-center gap-2 mt-2">
           <input
@@ -110,11 +115,14 @@ export default function SecondFolder({
           <h4 className="text-lg font-medium">備註</h4>
         </div>
         <textarea
-          {...register("note")}
+          {...register("note", {
+            onBlur: () => {
+              setValue("note", watch("note"), { shouldDirty: true });
+            },
+          })}
           className="w-full p-2 border rounded-md border-background-200 bg-background-white focus:outline-none focus:ring-1 focus:ring-primary"
           placeholder="添加備註..."
           rows="5"
-          value={currentNote || ""}
         ></textarea>
       </div>
     </div>

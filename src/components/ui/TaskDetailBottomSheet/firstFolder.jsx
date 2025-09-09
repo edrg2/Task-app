@@ -5,8 +5,9 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import cn from "../../../utils/cn";
 import "../../../utils/fontawesome";
 
-export default function FirstFolder() {
+export default function FirstFolder({ openSelectModal }) {
   const { watch } = useFormContext();
+
   // 監聽表單中的值，以便在 UI 上即時更新
   const currentProject = watch("project");
   const currentTags = watch("tags");
@@ -16,7 +17,7 @@ export default function FirstFolder() {
   const currentRemind = watch("remind");
 
   const displayTags =
-    currentTags.length > 0
+    currentTags && currentTags.length > 0
       ? currentTags.map((tag) => `#${tag}`).join(" ")
       : "添加標籤";
 
@@ -31,7 +32,7 @@ export default function FirstFolder() {
             "px-3 py-1 rounded-full",
             currentProject?.pBgColor || "bg-gray-200",
             currentProject?.pColor || "text-gray-600",
-            "hover:opacity-80"
+            "hover:opacity-70"
           )}
         >
           <FontAwesomeIcon
@@ -48,7 +49,7 @@ export default function FirstFolder() {
         <button
           type="button"
           onClick={() => openSelectModal("tags")}
-          className="px-3 py-1 rounded-full bg-gray-200 text-gray-600 hover:bg-gray-300 max-w-[150px] truncate"
+          className="px-3 py-1 rounded-full bg-gray-200 text-gray-600 hover:opacity-70 max-w-[150px] truncate"
         >
           {displayTags}
         </button>
@@ -60,7 +61,7 @@ export default function FirstFolder() {
           type="button"
           onClick={() => openSelectModal("priority")}
           className={cn(
-            "px-3 py-1 rounded-full flex items-center gap-1",
+            "px-3 py-1 rounded-full flex items-center gap-1 hover:opacity-70",
             currentPriority === "high" && "bg-red-100 text-red-600",
             currentPriority === "medium" && "bg-yellow-100 text-yellow-600",
             currentPriority === "low" && "bg-green-100 text-green-600",
@@ -99,11 +100,11 @@ export default function FirstFolder() {
         <button
           type="button"
           onClick={() => openSelectModal("promodoro")}
-          className="px-3 py-1 rounded-full bg-red-100 text-textcolor hover:bg-red-200"
+          className="px-3 py-1 rounded-full bg-red-100 text-textcolor hover:opacity-70"
         >
           <div className="flex items-center gap-1">
             <FontAwesomeIcon icon="clock" size="sm" className="text-red-500" />
-            {currentPromodoro?.estimated > 0 ? (
+            {currentPromodoro && currentPromodoro?.estimated > 0 ? (
               <span>
                 {currentPromodoro.estimated} 次, {currentPromodoro.duration}{" "}
                 分鐘
@@ -120,7 +121,7 @@ export default function FirstFolder() {
         <button
           type="button"
           onClick={() => openSelectModal("dueDate")}
-          className="px-3 py-1 rounded-full bg-teal-100 text-teal-700 hover:bg-teal-200"
+          className="px-3 py-1 rounded-full bg-teal-100 text-teal-700 hover:opacity-70"
         >
           <div className="flex items-center gap-1">
             <FontAwesomeIcon icon="calendar" size="sm" />
@@ -136,7 +137,7 @@ export default function FirstFolder() {
         <button
           type="button"
           onClick={() => openSelectModal("remind")}
-          className="px-3 py-1 rounded-full bg-purple-100 text-purple-700 hover:bg-purple-200"
+          className="px-3 py-1 rounded-full bg-purple-100 text-purple-700 hover:opacity-70"
         >
           <div className="flex items-center gap-1">
             <FontAwesomeIcon icon="bell" size="sm" />
