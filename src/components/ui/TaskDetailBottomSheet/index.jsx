@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useForm, FormProvider } from "react-hook-form";
-// import { yupResolver } from "@hookform/resolvers/yup";
-// import * as yup from "yup";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { format } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
+import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import {
@@ -12,6 +12,7 @@ import {
   updateTask,
   clearSelectedTask,
 } from "../../../store/slices/tasksSlice";
+import { taskSchema } from "../../../utils/taskSchema";
 import cn from "../../../utils/cn";
 import "../../../utils/fontawesome";
 
@@ -28,8 +29,7 @@ export default function TaskDetailBottomSheet() {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [currentSelectingField, setCurrentSelectingField] = useState(null);
 
-  // 控制 SecondFolder 防抖
-  const [isSecondFolderDirty, setIsSecondFolderDirty] = useState(false);
+  const [isFormChanged, setIsFormChanged] = useState(false);
 
   // ========== 選取的 Bottom Sheet 任務相關 ==========
 
@@ -46,9 +46,25 @@ export default function TaskDetailBottomSheet() {
 
   // 關閉 BottomSheet
   const handleCloseBottomSheet = () => {
-    handleSubmit(onSubmit)();
-    dispatch(clearSelectedTask());
-    setOpenFolderIndex(1);
+    // 如果有驗證錯誤，彈出 toast 訊息
+    handleSubmit(onSubmit, (errors) => {
+      if (Object.keys(errors).length > 0) {
+        Object.values(errors).forEach((error) => {
+          toast.error(error.message);
+        });
+        return;
+      }
+    })();
+
+    if (isValid) {
+      dispatch(clearSelectedTask());
+      setOpenFolderIndex(1);
+
+      if (isFormChanged) {
+        toast.success("編輯成功！");
+        setIsFormChanged(false);
+      }
+    }
   };
 
   // 刪除任務
@@ -63,7 +79,8 @@ export default function TaskDetailBottomSheet() {
 
   // 初始化 react-hook-form
   const methods = useForm({
-    // resolver: yupResolver(taskSchema), // 加入驗證解析器
+    resolver: yupResolver(taskSchema),
+    mode: "onBlur",
   });
 
   const {
@@ -72,10 +89,8 @@ export default function TaskDetailBottomSheet() {
     watch,
     setValue,
     getValues,
-    formState: { isValid },
+    formState: { errors, isValid, isDirty },
   } = methods;
-
-  const formValues = watch();
 
   // 重置 react-hook-form，設置預設值
   useEffect(() => {
@@ -114,13 +129,20 @@ export default function TaskDetailBottomSheet() {
 
         note: selectedTask.note || "",
       });
+      setIsFormChanged(false);
     }
   }, [selectedTask, reset]);
+
+  // 更新 isFormChanged
+  useEffect(() => {
+    setIsFormChanged(isDirty);
+  }, [isDirty]);
 
   // 提交表單推送至 Redux
   const onSubmit = useCallback(
     (data) => {
       // 檢查變更，若無則不推送
+
       if (
         !selectedTask ||
         JSON.stringify(data) === JSON.stringify(selectedTask)
@@ -128,57 +150,29 @@ export default function TaskDetailBottomSheet() {
         return;
       }
 
+      // 驗證未通過則不推送
+      if (!isValid) return;
+
       const updates = {
         ...data,
         note: data.note ? data.note.trim() : "",
+        dueDate: data.dueDate ? new Date(data.dueDate).toISOString() : null,
+        remind: data.remind ? new Date(data.remind).toISOString() : null,
       };
       console.log("表單提交數據:", updates);
       dispatch(updateTask({ id: selectedTask.id, updates: updates }));
 
-      // 重製防抖
-      setIsSecondFolderDirty(false);
+      // 更改為已變更
+      setIsFormChanged(true);
     },
-    [dispatch, selectedTask]
+    [dispatch, selectedTask, isValid]
   );
 
   // 當 PropsModal (FirstFolder) 選擇後更新表單數據
   const handleUpdateTaskField = (field, value) => {
-    setValue(field, value, { shouldDirty: true, shouldValidate: true });
+    setValue(field, value, { shouldDirty: true });
     handleSubmit(onSubmit)();
   };
-
-  // SecondFolder 防抖處理並更新表單數據
-  useEffect(() => {
-    if (!selectedTask) return;
-
-    const currentSubTasks = getValues("subTasks");
-    const currentNote = getValues("note");
-
-    const subTasksChanged =
-      JSON.stringify(selectedTask.subTasks) !== JSON.stringify(currentSubTasks);
-    const noteChanged = selectedTask.note !== currentNote;
-
-    setIsSecondFolderDirty(subTasksChanged || noteChanged);
-
-    if (isSecondFolderDirty) {
-      setIsSecondFolderDirty(true);
-    } else {
-      setIsSecondFolderDirty(false);
-    }
-
-    let handler;
-    if (isSecondFolderDirty) {
-      handler = setTimeout(() => {
-        handleSubmit(onSubmit)();
-      }, 1000);
-    }
-
-    return () => {
-      if (handler) {
-        clearTimeout(handler);
-      }
-    };
-  }, [formValues, getValues, handleSubmit, onSubmit, selectedTask]);
 
   // ================= 結束 ===================
   // ========== 子任務相關 ==========
@@ -190,6 +184,8 @@ export default function TaskDetailBottomSheet() {
       cst.id === subTaskId ? { ...cst, isCompleted: !cst.isCompleted } : cst
     );
     setValue("subTasks", updatedSubTasks, { shouldDirty: true });
+
+    setIsFormChanged(true);
   };
 
   // 新增子任務
@@ -204,6 +200,8 @@ export default function TaskDetailBottomSheet() {
     setValue("subTasks", [...currentSubTasks, newSubTask], {
       shouldDirty: true,
     });
+
+    setIsFormChanged(true);
   };
 
   // 刪除子任務
@@ -215,6 +213,8 @@ export default function TaskDetailBottomSheet() {
       );
       setValue("subTasks", updatedSubTasks, { shouldDirty: true });
     }
+
+    setIsFormChanged(true);
   };
 
   // ============ 結束 =============
@@ -311,13 +311,14 @@ export default function TaskDetailBottomSheet() {
               <input
                 id="content"
                 type="text"
-                {...methods.register("content", {
-                  onBlur: () => handleSubmit(onSubmit)(),
+                {...methods.register("content", () => {
+                  handleSubmit(onSubmit)();
                 })}
                 className={cn(
-                  "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-sm pt-1 text-lg text-center focus:outline-none",
+                  "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-sm rounded-xl pt-1 text-lg text-center focus:outline-none",
                   methods.watch("isCompleted") &&
-                    "line-through text-textcolor-lighter"
+                    "line-through text-textcolor-lighter",
+                  errors.content && "border-2 border-red-500"
                 )}
               />
               {/* 置頂按鈕 */}
