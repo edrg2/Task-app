@@ -101,8 +101,8 @@ describe("NavFolder 元件整合測試", () => {
 
     // 測試
     const mainLink = screen.getByRole("link", { name: "我的測試" });
-    expect(mainLink).toHaveClass("text-gray-700");
-    expect(mainLink).not.toHaveClass("bg-blue-500", "text-white");
+    expect(mainLink).toHaveClass("text-textcolor");
+    expect(mainLink).not.toHaveClass("bg-primary", "text-background");
   });
 
   it("當主 Link 被啟用時，應有相應的啟用 class", () => {
@@ -112,7 +112,7 @@ describe("NavFolder 元件整合測試", () => {
 
     // 測試
     const mainLink = screen.getByRole("link", { name: "我的測試" });
-    expect(mainLink).toHaveClass("bg-blue-500", "text-white");
-    expect(mainLink).not.toHaveClass("text-gray-700");
+    expect(mainLink).toHaveClass("bg-primary", "text-background");
+    expect(mainLink).not.toHaveClass("text-textcolor");
   });
 });

@@ -5,22 +5,16 @@ export const taskSchema = yup.object().shape({
     .string()
     .required("任務內容不能為空")
     .max(20, "任務內容不能超過 20 個字元"),
-  isCompleted: yup.boolean(),
-  project: yup
-    .object()
-    .shape({
-      // 使用者不可調整
-      pName: yup.string().required("主題名稱 異常").default("任務"),
-      pIcon: yup.string().required("主題圖示 異常").default("inbox"),
-      pColor: yup.string().required("主題顏色 異常").default("text-gray-600"),
-      pBgColor: yup
-        .string()
-        .required("主題背景顏色 異常")
-        .default("bg-gray-200"),
-      id: yup.string().required("主題 ID 異常").default("default"),
-    })
-    .nullable(),
-  tags: yup.array().of(yup.string()).nullable(),
+  isCompleted: yup.boolean().default(false),
+  project: yup.object().shape({
+    // 使用者不可調整
+    pName: yup.string().required("主題名稱 異常").default("任務"),
+    pIcon: yup.string().required("主題圖示 異常").default("inbox"),
+    pColor: yup.string().required("主題顏色 異常").default("text-gray-600"),
+    pBgColor: yup.string().required("主題背景顏色 異常").default("bg-gray-200"),
+    id: yup.string().required("主題 ID 異常").default("default"),
+  }),
+  tags: yup.array().of(yup.string()).default([]),
   priority: yup
     .string()
     .oneOf(["none", "low", "medium", "high"], "優先級 異常")
@@ -43,10 +37,9 @@ export const taskSchema = yup.object().shape({
         .min(1, "番茄鐘持續時間不能小於 1 分鐘")
         .integer("番茄鐘持續時間必須是整數")
         .default(25),
-    })
-    .nullable(),
-  dueDate: yup.date().nullable(), // 截止日期可以是 null
-  remind: yup.date().nullable(), // 提醒日期可以是 null
+    }),
+  dueDate: yup.date().nullable().default(null), // 截止日期可以是 null
+  remind: yup.date().nullable().default(null), // 提醒日期可以是 null
   subTasks: yup
     .array()
     .of(
@@ -56,9 +49,13 @@ export const taskSchema = yup.object().shape({
           .string()
           .required("子任務內容不能為空")
           .max(20, "子任務內容不能超過 20 個字元"),
-        isCompleted: yup.boolean(),
+        isCompleted: yup.boolean().default(false),
       })
     )
-    .nullable(),
-  note: yup.string().max(500, "備註不能超過 500 個字元").nullable(),
+    .default([]),
+  note: yup
+    .string()
+    .max(500, "備註不能超過 500 個字元")
+    .nullable()
+    .default(null),
 });

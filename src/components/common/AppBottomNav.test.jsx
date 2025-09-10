@@ -20,7 +20,7 @@ const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
   );
 };
 
-describe("BottomNav 元件測試", () => {
+describe("AppBottomNav 元件測試", () => {
   it("應渲染所有 導航連結 與 新增按鈕", () => {
     renderWithRouter(<AppBottomNav />);
 
@@ -52,7 +52,7 @@ describe("BottomNav 元件測試", () => {
     const projectLink = screen.getByRole("link", { name: "主題" });
 
     // 測試按鈕是否亮起
-    expect(projectLink).toHaveClass("text-blue-500");
+    expect(projectLink).toHaveClass("text-primary");
   });
 
   it("當處於對應路徑時，應有相應的 class", () => {
@@ -62,8 +62,8 @@ describe("BottomNav 元件測試", () => {
     const homeLink = screen.getByRole("link", { name: "首頁" });
 
     // 測試 active 狀態的按鈕是否亮起，不為 active 狀態的反之
-    expect(projectLink).toHaveClass("text-blue-500");
-    expect(homeLink).toHaveClass("text-gray-500");
+    expect(projectLink).toHaveClass("text-primary");
+    expect(homeLink).toHaveClass("text-textcolor-light");
   });
 
   it("當點擊新增按鈕時，應呼叫 onAddTaskClick 函式", async () => {

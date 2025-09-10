@@ -17,7 +17,10 @@ export default function TaskMetadata({
   note,
 }) {
   return (
-    <div className="flex items-baseline gap-1.5 text-xs mt-0.5 flex-wrap">
+    <div
+      className="flex items-baseline gap-1.5 text-xs mt-0.5 flex-wrap"
+      data-testid="mock-task-metadata"
+    >
       {/* 主題 (Project Pill) */}
       <button
         className={cn(metadataPillClass, pBgColor, pColor, "hover:opacity-70")}
@@ -27,7 +30,7 @@ export default function TaskMetadata({
         }}
         title={`主題: ${pName}`}
       >
-        <FontAwesomeIcon icon={pIcon} />
+        <FontAwesomeIcon icon={pIcon} data-testid={`icon-${pIcon}`} />
         <span className="font-medium">{pName}</span>
       </button>
 
@@ -39,7 +42,11 @@ export default function TaskMetadata({
         >
           {estimated > 4 ? (
             <div className="flex items-center gap-1">
-              <FontAwesomeIcon icon="clock" className="text-red-500" />
+              <FontAwesomeIcon
+                icon="clock"
+                className="text-red-500"
+                data-testid="icon-clock-single"
+              />
               <span className="font-medium tracking-wider">
                 {completed}/{estimated}
               </span>
@@ -48,7 +55,11 @@ export default function TaskMetadata({
             <>
               {/* 螢幕寬 < sm 時只顯示數字 (手機模式) */}
               <div className="flex items-center gap-1 sm:hidden">
-                <FontAwesomeIcon icon="clock" className="text-red-500" />
+                <FontAwesomeIcon
+                  icon="clock"
+                  className="text-red-500"
+                  data-testid="icon-clock-mobile"
+                />
                 <span className="font-medium tracking-wider">
                   {completed}/{estimated}
                 </span>
@@ -63,6 +74,7 @@ export default function TaskMetadata({
                     className={cn(
                       index < completed ? "text-red-500" : "text-red-200"
                     )}
+                    data-testid={`icon-clock-desktop-${index}`}
                   />
                 ))}
               </div>
@@ -77,7 +89,7 @@ export default function TaskMetadata({
           className={cn(metadataPillClass, "bg-purple-100 text-purple-700")}
           title={`提醒於 ${format(new Date(remind), "p")}`}
         >
-          <FontAwesomeIcon icon="bell" />
+          <FontAwesomeIcon icon="bell" data-testid="icon-bell" />
           <span className="font-medium">
             {format(new Date(remind), "HH:mm")}
           </span>
@@ -90,7 +102,7 @@ export default function TaskMetadata({
           className="text-textcolor-lighter hover:text-textcolor-light"
           title={`有 ${subTasks.length} 個子任務`}
         >
-          <FontAwesomeIcon icon="list-check" />
+          <FontAwesomeIcon icon="list-check" data-testid="icon-list-check" />
         </div>
       )}
 
@@ -100,7 +112,7 @@ export default function TaskMetadata({
           className="text-textcolor-lighter hover:text-textcolor-light"
           title="有備註"
         >
-          <FontAwesomeIcon icon="file-lines" />
+          <FontAwesomeIcon icon="file-lines" data-testid="icon-file-lines" />
         </div>
       )}
     </div>

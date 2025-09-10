@@ -10,7 +10,8 @@ export default function TaskCheckbox({ onToggle, isCompleted }) {
       }}
       role="checkbox"
       aria-checked={isCompleted}
-      aria-label={isCompleted ? "標記為未完成" : "標記為已完成"}
+      aria-label={isCompleted ? "標記為已完成" : "標記為未完成"}
+      data-testid="mock-task-checkbox"
     >
       <div
         className={cn(
@@ -21,7 +22,11 @@ export default function TaskCheckbox({ onToggle, isCompleted }) {
         )}
       >
         {isCompleted && (
-          <FontAwesomeIcon icon="check" className="text-background text-sm" />
+          <FontAwesomeIcon
+            icon="check"
+            className="text-background text-sm"
+            data-testid="icon-check"
+          />
         )}
       </div>
     </button>

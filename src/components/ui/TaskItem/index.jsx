@@ -46,6 +46,7 @@ export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
         "transition-shadow duration-200 hover:shadow-md",
         isCompleted && "opacity-60"
       )}
+      data-testid={`task-item-${id}`}
     >
       {/* --- 左側主要顯示區 --- */}
       <div className="flex items-center gap-3 p-2 pl-4">
@@ -80,7 +81,7 @@ export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
           />
         </div>
 
-        {/* --- 右側次要顯示區 (先留空) --- */}
+        {/* --- 右側次要顯示區 --- */}
         <div
           className="ml-auto flex items-center gap-2"
           onClick={(e) => e.stopPropagation()}

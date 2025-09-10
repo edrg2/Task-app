@@ -46,8 +46,8 @@ describe("AppNavLink 元件測試", () => {
     const link = screen.getByRole("link");
 
     // 測試 class 是否正確
-    expect(link).toHaveClass("text-gray-700");
-    expect(link).not.toHaveClass("bg-blue-500", "text-white");
+    expect(link).toHaveClass("text-textcolor");
+    expect(link).not.toHaveClass("bg-primary", "text-background");
   });
 
   it("當元件被啟用時，應有相應的啟用 class", () => {
@@ -58,8 +58,8 @@ describe("AppNavLink 元件測試", () => {
     const link = screen.getByRole("link");
 
     // 測試 class 是否正確
-    expect(link).toHaveClass("bg-blue-500", "text-white");
-    expect(link).not.toHaveClass("text-gray-700");
+    expect(link).toHaveClass("bg-primary", "text-background");
+    expect(link).not.toHaveClass("text-textcolor");
   });
 
   it("應正確合併自訂的 className", () => {

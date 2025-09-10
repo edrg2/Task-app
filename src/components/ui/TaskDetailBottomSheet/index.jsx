@@ -18,7 +18,7 @@ import "../../../utils/fontawesome";
 
 import RoundBtn from "../RoundBtn";
 import PropsModal from "../PropsModal";
-import FirstFolder from "./firstFolder";
+import FirstFolder from "./FirstFolder";
 import SecondFolder from "./secondFolder";
 
 export default function TaskDetailBottomSheet() {
@@ -171,7 +171,7 @@ export default function TaskDetailBottomSheet() {
   // 當 PropsModal (FirstFolder) 選擇後更新表單數據
   const handleUpdateTaskField = (field, value) => {
     setValue(field, value, { shouldDirty: true });
-    handleSubmit(onSubmit)();
+    setIsFormChanged(true);
   };
 
   // ================= 結束 ===================

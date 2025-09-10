@@ -20,6 +20,7 @@ export default function PriorityCorner({ priority, isCompleted }) {
         isCompleted && "opacity-50"
       )}
       title={`優先級: ${priority}`}
+      data-testid="mock-task-priority-corner"
     />
   );
 }

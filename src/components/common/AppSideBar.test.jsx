@@ -20,7 +20,7 @@ const renderWithRouter = (ui, { initialEntries = ["/"] } = {}) => {
   );
 };
 
-describe("SideBar 整合測試", () => {
+describe("AppSideBar 整合測試", () => {
   it("應正確渲染所有主要導航和使用者資訊", () => {
     renderWithRouter(<AppSideBar />);
 
@@ -101,8 +101,8 @@ describe("SideBar 整合測試", () => {
     const upcomingLink = screen.getByRole("link", { name: "將來" });
 
     // 檢查 active class
-    expect(todayLink).toHaveClass("bg-blue-500", "text-white");
-    expect(upcomingLink).not.toHaveClass("bg-blue-500", "text-white");
+    expect(todayLink).toHaveClass("bg-primary", "text-background");
+    expect(upcomingLink).not.toHaveClass("bg-primary", "text-background");
   });
 
   it("點擊通知按鈕時，應觸發 onNotificationClick 事件", async () => {
