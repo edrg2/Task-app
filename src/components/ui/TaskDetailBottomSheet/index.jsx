@@ -29,8 +29,6 @@ export default function TaskDetailBottomSheet() {
   const [isSelectModalOpen, setIsSelectModalOpen] = useState(false);
   const [currentSelectingField, setCurrentSelectingField] = useState(null);
 
-  const [isFormChanged, setIsFormChanged] = useState(false);
-
   // ========== 選取的 Bottom Sheet 任務相關 ==========
 
   const dispatch = useDispatch();
@@ -45,32 +43,31 @@ export default function TaskDetailBottomSheet() {
   const selectedTask = tasks.find((task) => task.id === selectedTaskId);
 
   // 關閉 BottomSheet
-  const handleCloseBottomSheet = () => {
-    // 如果有驗證錯誤，彈出 toast 訊息
-    handleSubmit(onSubmit, (errors) => {
+  const handleCloseBottomSheet = async () => {
+    await handleSubmit(onSubmit, (errors) => {
+      // 驗證未通過時執行的函數
+      console.log("表單驗證錯誤:", errors);
       if (Object.keys(errors).length > 0) {
+        // 遍歷所有錯誤並顯示 toast
         Object.values(errors).forEach((error) => {
-          toast.error(error.message);
+          if (error.message) {
+            toast.error(error.message);
+          }
         });
-        return;
+        // 驗證失敗時不關閉 BottomSheet
+      } else {
+        dispatch(clearSelectedTask());
+        setOpenFolderIndex(1);
       }
     })();
-
-    if (isValid) {
-      dispatch(clearSelectedTask());
-      setOpenFolderIndex(1);
-
-      if (isFormChanged) {
-        toast.success("編輯成功！");
-        setIsFormChanged(false);
-      }
-    }
   };
 
   // 刪除任務
   const handleDeleteTask = () => {
     if (window.confirm("確定要刪除這個任務嗎？")) {
       dispatch(deleteTask(selectedTask.id));
+      dispatch(clearSelectedTask());
+      toast.success("任務已刪除！");
     }
   };
 
@@ -86,7 +83,6 @@ export default function TaskDetailBottomSheet() {
   const {
     handleSubmit,
     reset,
-    watch,
     setValue,
     getValues,
     formState: { errors, isValid, isDirty },
@@ -129,29 +125,21 @@ export default function TaskDetailBottomSheet() {
 
         note: selectedTask.note || "",
       });
-      setIsFormChanged(false);
     }
   }, [selectedTask, reset]);
-
-  // 更新 isFormChanged
-  useEffect(() => {
-    setIsFormChanged(isDirty);
-  }, [isDirty]);
 
   // 提交表單推送至 Redux
   const onSubmit = useCallback(
     (data) => {
-      // 檢查變更，若無則不推送
-
-      if (
-        !selectedTask ||
-        JSON.stringify(data) === JSON.stringify(selectedTask)
-      ) {
-        return;
-      }
-
       // 驗證未通過則不推送
       if (!isValid) return;
+
+      // 檢查變更，若無則關閉
+      if (!isDirty) {
+        dispatch(clearSelectedTask());
+        setOpenFolderIndex(1);
+        return;
+      }
 
       const updates = {
         ...data,
@@ -162,16 +150,18 @@ export default function TaskDetailBottomSheet() {
       console.log("表單提交數據:", updates);
       dispatch(updateTask({ id: selectedTask.id, updates: updates }));
 
-      // 更改為已變更
-      setIsFormChanged(true);
+      // 成功時關閉，並做好關閉後續的操作
+      toast.success("編輯成功！");
+      dispatch(clearSelectedTask());
+      setOpenFolderIndex(1);
+      reset(updates);
     },
-    [dispatch, selectedTask, isValid]
+    [dispatch, selectedTask, isValid, isDirty, reset]
   );
 
   // 當 PropsModal (FirstFolder) 選擇後更新表單數據
   const handleUpdateTaskField = (field, value) => {
     setValue(field, value, { shouldDirty: true });
-    setIsFormChanged(true);
   };
 
   // ================= 結束 ===================
@@ -184,8 +174,6 @@ export default function TaskDetailBottomSheet() {
       cst.id === subTaskId ? { ...cst, isCompleted: !cst.isCompleted } : cst
     );
     setValue("subTasks", updatedSubTasks, { shouldDirty: true });
-
-    setIsFormChanged(true);
   };
 
   // 新增子任務
@@ -200,8 +188,6 @@ export default function TaskDetailBottomSheet() {
     setValue("subTasks", [...currentSubTasks, newSubTask], {
       shouldDirty: true,
     });
-
-    setIsFormChanged(true);
   };
 
   // 刪除子任務
@@ -213,8 +199,6 @@ export default function TaskDetailBottomSheet() {
       );
       setValue("subTasks", updatedSubTasks, { shouldDirty: true });
     }
-
-    setIsFormChanged(true);
   };
 
   // ============ 結束 =============
@@ -307,6 +291,7 @@ export default function TaskDetailBottomSheet() {
                 icon="xmark"
                 onClick={handleCloseBottomSheet}
                 size="md"
+                aria-label="關閉任務面板"
               />
               {/* 主要內容 input */}
               <input
@@ -328,6 +313,7 @@ export default function TaskDetailBottomSheet() {
                   icon="thumbtack"
                   size="md"
                   className="hover:text-blue-500"
+                  aria-label="置頂任務"
                 />
                 {/* 刪除任務按鈕 */}
                 <RoundBtn
@@ -335,6 +321,7 @@ export default function TaskDetailBottomSheet() {
                   onClick={handleDeleteTask}
                   size="md"
                   className="hover:text-red-500"
+                  aria-label="刪除任務"
                 />
               </div>
             </div>
@@ -345,7 +332,9 @@ export default function TaskDetailBottomSheet() {
                 <div
                   key={folder.id}
                   onClick={() => handleFolderClick(folder.id)}
+                  role="button"
                   className="w-full bg-background-white border-t-1 border-background-200"
+                  aria-label={`${folder.title} 摺疊資料夾`}
                 >
                   <div className="flex justify-center items-center gap-4 w-full p-4 text-lg text-textcolor">
                     <span>{folder.title}</span>

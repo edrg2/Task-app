@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import TaskMetadata from "./TaskMetadata";
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 
 vi.mock("@fortawesome/react-fontawesome", () => ({
   FontAwesomeIcon: (props) => (
@@ -124,8 +124,12 @@ describe("TaskMetadata 單元測試", () => {
 
     // 測試應有 remind 屬性相對應的圖標與內容
     expect(screen.getByTestId("icon-bell")).toBeInTheDocument();
-    expect(screen.getByText(format(now, "HH:mm"))).toBeInTheDocument();
-    expect(screen.getByTitle(`提醒於 ${format(now, "p")}`)).toBeInTheDocument();
+    expect(
+      screen.getByText(formatInTimeZone(now, "UTC", "HH:mm"))
+    ).toBeInTheDocument();
+    expect(
+      screen.getByTitle(`提醒於 ${formatInTimeZone(now, "UTC", "p")}`)
+    ).toBeInTheDocument();
   });
 
   it("當 subTasks 存在且非空時應顯示子任務圖示", () => {

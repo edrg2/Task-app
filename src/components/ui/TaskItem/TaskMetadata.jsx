@@ -1,4 +1,4 @@
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import cn from "../../../utils/cn";
 
@@ -87,11 +87,11 @@ export default function TaskMetadata({
       {remind && (
         <div
           className={cn(metadataPillClass, "bg-purple-100 text-purple-700")}
-          title={`提醒於 ${format(new Date(remind), "p")}`}
+          title={`提醒於 ${formatInTimeZone(new Date(remind), "UTC", "p")}`}
         >
           <FontAwesomeIcon icon="bell" data-testid="icon-bell" />
           <span className="font-medium">
-            {format(new Date(remind), "HH:mm")}
+            {formatInTimeZone(new Date(remind), "UTC", "HH:mm")}
           </span>
         </div>
       )}

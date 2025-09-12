@@ -43,6 +43,7 @@ export default function SecondFolder({
               checked={subTask.isCompleted}
               onChange={() => onToggleSubTask(subTask.id)}
               className="form-checkbox h-4 w-4 text-blue-600 rounded"
+              aria-label={`checkbox-${subTask.content}`}
             />
             <span
               className={cn(
@@ -101,6 +102,7 @@ export default function SecondFolder({
             type="button"
             onClick={handleAddNewSubTask}
             className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-dark disabled:bg-textcolor-lighter disabled:cursor-not-allowed"
+            aria-label="新增子任務按鈕"
             disabled={!newSubTaskContent.trim()}
           >
             <FontAwesomeIcon icon="plus" size="lg" />

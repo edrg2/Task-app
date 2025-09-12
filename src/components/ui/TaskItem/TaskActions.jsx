@@ -1,9 +1,9 @@
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import RoundBtn from "../RoundBtn";
 
 export default function TaskActions({ dueDate, isCompleted }) {
   return (
-    <div data-testid="mock-task-actions">
+    <div className="flex gap-2 items-center" data-testid="mock-task-actions">
       {!isCompleted && (
         <RoundBtn
           icon="play"
@@ -17,7 +17,7 @@ export default function TaskActions({ dueDate, isCompleted }) {
       {/* 截止日期 */}
       {dueDate && (
         <div className="mr-2 text-xs text-textcolor-light whitespace-nowrap">
-          {format(new Date(dueDate), "M月d日")}
+          {formatInTimeZone(new Date(dueDate), "UTC", "M月d日")}
         </div>
       )}
     </div>

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen, userEvent } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import TaskActions from "./TaskActions";
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 
 vi.mock("@fortawesome/react-fontawesome", () => ({
   FontAwesomeIcon: (props) => {
@@ -35,7 +35,9 @@ describe("TaskActions 單元測試", () => {
     );
 
     // 測試應渲染 dueDate 內容
-    expect(screen.getByText(format(mockDueDate, "M月d日"))).toBeInTheDocument();
+    expect(
+      screen.getByText(formatInTimeZone(mockDueDate, "UTC", "M月d日"))
+    ).toBeInTheDocument();
   });
 
   it("當 dueDate 不存在時不應渲染截止日期", () => {
@@ -53,7 +55,9 @@ describe("TaskActions 單元測試", () => {
 
     // 測試應正常渲染兩者的內容
     expect(screen.getByTestId("icon-play")).toBeInTheDocument();
-    expect(screen.getByText(format(mockDueDate, "M月d日"))).toBeInTheDocument();
+    expect(
+      screen.getByText(formatInTimeZone(mockDueDate, "UTC", "M月d日"))
+    ).toBeInTheDocument();
   });
 
   //   it("點擊開始番茄鐘按鈕時，如果 onClick 存在應該被調用", async () => {

@@ -82,10 +82,7 @@ export default function TaskItem({ task, onToggleComplete, onSelectTask }) {
         </div>
 
         {/* --- 右側次要顯示區 --- */}
-        <div
-          className="ml-auto flex items-center gap-2"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div onClick={(e) => e.stopPropagation()} className="ml-auto">
           <TaskActions dueDate={dueDate} isCompleted={isCompleted} />
         </div>
       </div>
