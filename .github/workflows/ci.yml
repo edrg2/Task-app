@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: build-and-test
     permissions:
-      pages: write # 允許寫入到 GitHub Pages
+      pages: write
       id-token: write # 允許 OIDC 身份驗證
 
     environment:
