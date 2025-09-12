@@ -1,8 +1,4 @@
-import {
-  createBrowserRouter,
-  Navigate,
-  RouterProvider,
-} from "react-router-dom";
+import { createHashRouter, Navigate, RouterProvider } from "react-router-dom";
 import Layout from "./components/layout/AppLayout";
 import PageLayout from "./components/layout/PageLayout";
 
@@ -16,7 +12,7 @@ import AccountPage from "./feature/account/AccountPage";
 
 import { viewConfig, projectConfig } from "./utils/pagesConfig";
 
-const router = createBrowserRouter(
+const router = createHashRouter(
   [
     {
       path: "/",
@@ -62,7 +58,7 @@ const router = createBrowserRouter(
     },
   ],
   {
-    basename: "/Task-app/", // <--- 在這裡設置 basename
+    basename: "/Task-app/",
   }
 );
 
