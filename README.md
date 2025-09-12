@@ -1,4 +1,4 @@
-# Task App 任務管理系統
+# SPA Task App 任務管理系統
 
 [**https://edrg2.github.io/Task-app/**](https://edrg2.github.io/Task-app/)
 [![CI/CD Pipeline](https://github.com/edrg2/Task-app/actions/workflows/ci.yml/badge.svg)](https://github.com/edrg2/Task-app/actions)
