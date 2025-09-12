@@ -19,12 +19,11 @@
 
 ## 📌 已完成部分展示
 
-![手機RWD截圖](assets/mobile.png)
-![電腦RWD截圖](assets/destop.png)
+<img src="/assets/mobile.png" width="360" /><img src="/assets/desktop.png" width="360" />
 
 以 RWD 行動優先設計製作各 layout 布局，並實現路由分頁切換與正確對焦。
 
-![手機任務詳情截圖](assets/mobile-detail.png)
+<img src="/assets/mobile-detail.png" width="360" />
 
 任務編輯系統，能夠瀏覽任務詳情並即時編輯，實作即時驗證與使用者回饋。
 
