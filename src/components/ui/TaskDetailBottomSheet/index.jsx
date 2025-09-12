@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useForm, FormProvider } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import { motion, AnimatePresence } from "framer-motion";
 import toast from "react-hot-toast";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -280,6 +280,7 @@ export default function TaskDetailBottomSheet() {
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
           onClick={handleCloseBottomSheet}
           className="fixed inset-0 bg-background-black/70 z-40 md:hidden"
+          data-testid="task-detail-overlay"
         />
       )}
 
@@ -381,7 +382,11 @@ export default function TaskDetailBottomSheet() {
               <p>
                 創建於{" "}
                 {selectedTask.createdAt
-                  ? format(new Date(selectedTask.createdAt), "yyyy-MM-dd HH:mm")
+                  ? formatInTimeZone(
+                      new Date(selectedTask.createdAt),
+                      "UTC",
+                      "yyyy-MM-dd HH:mm"
+                    )
                   : "N/A"}
               </p>
             </div>

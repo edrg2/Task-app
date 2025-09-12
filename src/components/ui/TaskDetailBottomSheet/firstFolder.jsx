@@ -1,5 +1,5 @@
 import { useFormContext } from "react-hook-form";
-import { format } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 import cn from "../../../utils/cn";
@@ -126,7 +126,7 @@ export default function FirstFolder({ openSelectModal }) {
           <div className="flex items-center gap-1">
             <FontAwesomeIcon icon="calendar" size="sm" />
             {currentDueDate
-              ? format(new Date(currentDueDate), "MM-dd")
+              ? formatInTimeZone(new Date(currentDueDate), "UTC", "MM-dd")
               : "設定日期"}
           </div>
         </button>
@@ -141,7 +141,9 @@ export default function FirstFolder({ openSelectModal }) {
         >
           <div className="flex items-center gap-1">
             <FontAwesomeIcon icon="bell" size="sm" />
-            {currentRemind ? format(currentRemind, "MM-dd HH:mm") : "設定提醒"}
+            {currentRemind
+              ? formatInTimeZone(currentRemind, "UTC", "MM-dd HH:mm")
+              : "設定提醒"}
           </div>
         </button>
       </div>
