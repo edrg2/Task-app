@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting...</title>
+    <script>
+      // GitHub Pages 會在找不到頁面時加載這個 404.html
+      // 我們利用 JS 將頁面重定向到正確的 index.html，同時保留路徑
+      // 這將確保 React Router 能夠接管路由
+
+      const pathSegments = location.pathname.split("/");
+      const repoName = pathSegments[1]; // 假設 repo 名稱是 URL 的第二個部分，例如 /Task-app/
+
+      // 構建正確的基礎 URL，例如 /Task-app/index.html
+      // 確保這裡的 repoName 正確對應你的 GitHub Pages 子目錄
+      const redirectPath = `/${repoName}/index.html`;
+
+      // 如果當前路徑不是 index.html 且不是根路徑，則重定向
+      if (
+        location.pathname !== redirectPath &&
+        location.pathname !== `/${repoName}/`
+      ) {
+        sessionStorage.redirect = location.href;
+      }
+
+      // 重定向到 index.html，確保瀏覽器重新加載 SPA
+      window.location.replace(redirectPath);
+    </script>
+  </head>
+  <body>
+    <!-- 可以在這裡放一些回退內容，如果 JavaScript 禁用 -->
+    <p>如果沒有自動重定向，請點擊 <a href="/">這裡</a>。</p>
+  </body>
+</html>

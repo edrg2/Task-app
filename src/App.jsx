@@ -1,4 +1,8 @@
-import { createHashRouter, Navigate, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+} from "react-router-dom";
 import Layout from "./components/layout/AppLayout";
 import PageLayout from "./components/layout/PageLayout";
 
@@ -12,7 +16,7 @@ import AccountPage from "./feature/account/AccountPage";
 
 import { viewConfig, projectConfig } from "./utils/pagesConfig";
 
-const router = createHashRouter(
+const router = createBrowserRouter(
   [
     {
       path: "/",
