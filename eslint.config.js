@@ -43,7 +43,7 @@ export default defineConfig([
         "warn",
         { varsIgnorePattern: "^_", argsIgnorePattern: "^_" },
       ],
-      "react/propt-types": "off",
+      "react/prop-types": "off",
     },
   },
 ]);
