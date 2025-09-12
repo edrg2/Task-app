@@ -1,12 +1,45 @@
-# React + Vite
+# Task App 任務管理系統
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+[**https://edrg2.github.io/Task-app/**](https://edrg2.github.io/Task-app/)
+[![CI/CD Pipeline](https://github.com/edrg2/Task-app/actions/workflows/ci.yml/badge.svg)](https://github.com/edrg2/Task-app/actions)
 
-Currently, two official plugins are available:
+一個中大型的任務管理應用專案，支援 RWD 行動優先設計，目前進展至 Demo 階段，能夠於 GitHub Page 部署並進行展示。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+## ✨ 已完成部分
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **模擬專案開發流程**:
+  - **Git 分支管理**: 以 git switch 建立功能分支，開發完成後再 merge 回 main
+  - **Vitest 測試**: 撰寫 對應的單元測試與整合測試，提高程式的正確性與可維護性
+- **RWD 行動優先設計**: 以手機版為核心，並支援基本 Desktop Layout。
+- **Router 導頁結構**: 完成主要路由切換，並能正確隨裝置切換而對焦。
+- **任務容器展示**: 可正確渲染任務清單與屬性內容。
+- **Mobile 任務詳情面板**: 支援點擊展開，能進行編輯與即時使用者回饋。
+
+## 📌 已完成部分展示
+
+![手機RWD截圖](assets/mobile.png)
+![電腦RWD截圖](assets/destop.png)
+
+以 RWD 行動優先設計製作各 layout 布局，並實現路由分頁切換與正確對焦。
+
+![手機任務詳情截圖](assets/mobile-detail.png)
+
+任務編輯系統，能夠瀏覽任務詳情並即時編輯，實作即時驗證與使用者回饋
+
+## 🔨 進度規劃
+
+### ⏳ 準備與進行中
+
+- **登入 / 註冊頁**: 即將在 iThome 鐵人賽參賽
+- **新增任務功能**
+- **Firebase 整合，將任務與帳戶寫入 Database**
+- **Desktop 任務詳情面板**
+
+### 📅 未來規劃
+
+- **帳戶協作系統（多人共享專案）**
+- **D3.js 帳戶資訊分析面板**
+- **可拖曳化的排程日曆**
+- **番茄鐘設計**
