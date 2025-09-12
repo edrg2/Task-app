@@ -19,7 +19,7 @@
 
 ## 📌 已完成部分展示
 
-<img src="/assets/mobile.png" width="360" /><img src="/assets/desktop.png" width="360" />
+<img src="/assets/mobile.png" width="360" /><img src="/assets/desktop.png" width="480" />
 
 以 RWD 行動優先設計製作各 layout 布局，並實現路由分頁切換與正確對焦。
 
