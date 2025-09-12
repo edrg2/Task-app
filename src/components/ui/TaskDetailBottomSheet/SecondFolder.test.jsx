@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { FormProvider, useForm } from "react-hook-form";
-import SecondFolder from "./secondFolder";
+import SecondFolder from "./SecondFolder";
 
 // Mock useFormContext
 const Wrapper = ({ children, defaultValues = {} }) => {
