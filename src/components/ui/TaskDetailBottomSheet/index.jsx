@@ -19,7 +19,7 @@ import "../../../utils/fontawesome";
 import RoundBtn from "../RoundBtn";
 import PropsModal from "../PropsModal";
 import FirstFolder from "./FirstFolder";
-import SecondFolder from "./secondFolder";
+import SecondFolder from "./SecondFolder";
 
 export default function TaskDetailBottomSheet() {
   // 資料夾
